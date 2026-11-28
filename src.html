@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipment Timesheet · የመሳሪያ ሰዓት መዝጋቢ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#0E7C6B;--c2:#B7791F;--c3:#2F6FB5;--c4:#6B7A86;--c5:#8A4FB5;--c6:#C0502F;--c7:#3F8F3A;--c8:#B5446E;--g:#0E5A4F;--bg:#F5F3EE;--ink:#1B2328;--mut:#5B6770;--line:#D9D5CB;--card:#fff;--warnb:#FFF3D6;--warn:#8A4B00;--errb:#FDECEA;--err:#A32018;--okb:#E6F4EA;--ok:#1B6B3A;--card2:#faf9f5;--pillm:#ECE9E1;--bd:#B9B4A8;--sub:#F0EEE7;--hd:#0E5A4F}
+html[data-theme=dark]{color-scheme:dark;--c1:#4FC0AB;--c2:#E8B04F;--c3:#6DA8E8;--c4:#9AA7B0;--c5:#C294E8;--c6:#F08A6A;--c7:#7FCB78;--c8:#E88AB0;--g:#379683;--bg:#12171B;--ink:#E7ECEF;--mut:#9AA7B0;--line:#2D373E;--card:#1B2228;--card2:#20282F;--pillm:#2A343B;--bd:#4A565F;--sub:#232C33;--warnb:#3A2E10;--warn:#F0C070;--errb:#3B1A18;--err:#FF8B80;--okb:#14301E;--ok:#7FD39A;--hd:#14332E}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.4 Inter,'Noto Sans Ethiopic',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+header.top{position:sticky;top:0;z-index:5;background:var(--hd);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:18px;margin:0;flex:1;font-weight:600;line-height:1.2}header.top small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.back{background:none;border:0;color:#fff;font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
+main{padding:14px}.num{min-width:30px;color:var(--mut);font-weight:600}.thm{background:none;border:0;color:#fff;font-size:20px;min-width:44px;min-height:44px;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}.mut{color:var(--mut);font-size:13px}
+button,.btn{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--g);background:var(--card);color:var(--g);font-weight:600;cursor:pointer}
+button.p{background:var(--g);color:#fff}button.d{border-color:var(--err);color:var(--err)}button:disabled{opacity:.45;cursor:not-allowed}
+button.full{width:100%}
+.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-weight:400;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px;min-height:56px}
+.item b{display:block;font-weight:600}.chev{color:var(--mut);font-size:20px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{font:inherit;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:22px;min-height:22px}textarea{min-height:70px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.w{background:var(--warnb);color:var(--warn)}.pill.m{background:var(--pillm);color:var(--mut)}
+.msg{border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14px}.msg.e{background:var(--errb);color:var(--err)}.msg.w{background:var(--warnb);color:var(--warn)}.msg.o{background:var(--okb);color:var(--ok)}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.calc div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.calc b{display:block;font-size:22px}.calc span{font-size:12px;color:var(--mut)}
+nav.bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6}
+nav.bar div{display:flex;max-width:560px;width:100%}nav.bar button{flex:1;border:0;border-radius:0;min-height:60px;color:var(--mut);background:var(--card)}nav.bar button.on{color:var(--g);box-shadow:inset 0 3px 0 var(--g)}
+h2{font-size:15px;margin:18px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+table.rep{width:100%;border-collapse:collapse;font-size:11.5px;background:var(--card)}table.rep th,table.rep td{border-bottom:1px solid var(--line);padding:5px 3px;text-align:left}table.rep td.n,table.rep th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+.rhead{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;font-size:12px;margin:8px 0 6px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.rhead span{color:var(--mut)}
+.rsum{display:flex;gap:6px;margin:8px 0 12px}.rsum div{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 4px;text-align:center;font-size:10px;color:var(--mut)}.rsum div b{display:block;font-size:14px;color:var(--ink);margin-bottom:1px}
+.sig3{display:flex;gap:24px;margin-top:44px}.sig3 div{flex:1;border-top:1px solid var(--ink);padding-top:4px;font-size:12px}.sig3 div span{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+@media (max-width:560px){.sheet{padding:6px 4px}table.rep{font-size:10px}table.rep th,table.rep td{padding:4px 2px}table.rep td:nth-child(2):not([colspan]){font-size:10px}table.rep.w7{table-layout:fixed}.eqpage.brk{margin-top:18px}.minihead{font-size:11px;color:var(--mut);padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:6px}table.rep.w7 th:nth-child(1){width:15%}table.rep.w7 th:nth-child(2){width:25%}table.rep.w7 th:nth-child(3),table.rep.w7 th:nth-child(4),table.rep.w7 th:nth-child(6){width:10.5%}table.rep.w7 th:nth-child(5){width:21%}table.rep.w7 th:nth-child(7){width:8%}table.rep td.why{font-size:8.5px;overflow-wrap:normal;word-break:normal}}table.rep td.why{font-size:9.5px;color:var(--mut);line-height:1.25}table.rep tr.rs td{font-size:10px;color:var(--mut);padding-top:0;border-bottom:1px solid var(--line)}@media print{table.rep tr.rs{page-break-before:avoid}}table.rep tr.grp td{background:var(--card2);font-weight:700;border-top:2px solid var(--line)}table.rep td:nth-child(2):not([colspan]){white-space:nowrap}table.rep td .mut{font-size:10.5px;color:var(--mut)}table.rep tr.sub td{font-weight:700;background:var(--sub)}table.rep tr.tot td{font-weight:700;background:var(--g);color:#fff}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;overflow-x:auto}
+.sig{display:flex;gap:30px;margin-top:40px}.sig div{flex:1;border-top:1px solid var(--ink);padding-top:4px;font-size:12px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;z-index:20;max-width:90%}
+.seg{display:flex;gap:8px}.seg.s4{gap:6px}.seg.s4 button{padding:6px 4px;font-size:14px}.seg button{flex:1}.seg button.on{background:var(--g);color:#fff}
+.half{display:flex;margin-top:6px;border:1px solid var(--g);border-radius:10px;overflow:hidden}.half button{flex:1;border:0;border-radius:0;min-height:40px;padding:6px}.half button.on{background:var(--g);color:#fff}.half button+button{border-left:1px solid var(--g)}.half.need{border-style:dashed;border-color:var(--warn)}
+.fe{color:var(--err);font-size:13px;margin-top:4px}.fc{color:var(--mut);font-size:13px;margin-top:4px}
+button.ghost{border:1px dashed var(--g);background:transparent;min-height:40px;font-weight:500}
+button.sm{min-height:40px;font-size:14px;padding:6px 8px;font-weight:500}
+.item .sp .mut{display:block}label.fbtn{display:block;text-align:center;min-height:48px;line-height:48px;border-radius:12px;font-weight:600;background:var(--g);color:#fff;cursor:pointer;margin:0}details summary{cursor:pointer;padding:6px 0}.bdg{flex:none;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--cc);background:color-mix(in srgb,var(--cc) 15%,transparent)}.bdg svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.sitec{border-left:5px solid var(--cc)}.mbar{height:5px;border-radius:3px;background:var(--pillm);margin:0 14px 10px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:3px;background:var(--ok)}.mbar i.nw{background:var(--c3);opacity:.5}.mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}.mcard .item{border:0;border-radius:0;margin:0;background:transparent}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 14px;border:0;border-top:1px solid var(--line);font-size:14px;width:100%;background:var(--card2);border-radius:0;min-height:44px;font-weight:400;color:var(--ink);text-align:left}
+.lnk{background:none;border:0;color:var(--g);font-weight:600;min-height:40px;padding:8px 14px;text-align:left;width:100%;border-top:1px solid var(--line);border-radius:0;font-size:14px}
+pre.box{white-space:pre-wrap;word-break:break-all;background:var(--card);border:1px solid var(--line);padding:8px;border-radius:8px;max-height:180px;overflow:auto;font-size:12px}
+@media print{html[data-theme=dark]{--bg:#fff;--ink:#1B2328;--mut:#5B6770;--line:#D9D5CB;--card:#fff;--card2:#fff;--sub:#F0EEE7;--g:#0E5A4F;--bd:#B9B4A8}header.top,nav.bar,.noprint,.toast{display:none!important}body{background:var(--card)}#app{max-width:none;padding:0}main{padding:0}.sheet{border:0;padding:0}@page{size:A4 portrait;margin:12mm}.eqpage.brk{page-break-before:always;margin-top:0}table.rep{font-size:9.5px}table.rep th,table.rep td{padding:2px 3px}table.rep tr{page-break-inside:avoid}table.rep tr.grp{page-break-after:avoid}.sheet{font-size:11px}.sig3,.rsum{page-break-inside:avoid}}
+.sitec{border:1px solid color-mix(in srgb,var(--cc) 28%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 6%,var(--card)),color-mix(in srgb,var(--cc) 22%,var(--card)));min-height:76px}.sitec .bdg{background:var(--card)}.item b{font-size:16px}
+.mcard{border-left:6px solid var(--line);margin-bottom:8px}.mcard.s-ok{border-left-color:var(--ok)}.mcard.s-w{border-left-color:#E0A21E}.mcard.s-m{border-left-color:var(--bd)}.mcard .item{min-height:64px}
+button,.btn{min-height:48px}button.d{min-height:44px}.sumband{border-radius:12px;padding:12px 14px;margin-bottom:12px;background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--ink)}.sumband small{display:block;color:var(--mut);font-size:12px}.sumband b{display:block;font-size:18px;margin:2px 0}.sumband .miss{font-size:13px;font-weight:600}button.big{min-height:56px;font-size:16px;margin-bottom:10px}
+.sitec.k1{--ka:#E4F0E7;--kb:#C3DCC9}.sitec.k2{--ka:#DCE9F6;--kb:#BCD3EC}.sitec.k3{--ka:#FBE6D3;--kb:#F5CBA9}.sitec.k4{--ka:#E7E0F3;--kb:#D0C4E8}.sitec.k5{--ka:#F0E8D6;--kb:#E2D3B3}.sitec.k6{--ka:#F6DFE6;--kb:#EDBFCD}.sitec.k7{--ka:#D9EEEA;--kb:#B5DDD6}.sitec.k8{--ka:#E3E7EC;--kb:#C8D0D9}html[data-theme=dark] .sitec{--ka:color-mix(in srgb,var(--cc) 10%,var(--card));--kb:color-mix(in srgb,var(--cc) 24%,var(--card))}.sitec{background:linear-gradient(135deg,var(--ka),var(--kb))}.sitec .bdg{background:var(--card)}.sitec.kh{--ka:hsl(var(--h) 55% 93%);--kb:hsl(var(--h) 50% 84%)}</style></head><body><div id="app"></div>
+<script>
+/*LOGIC*/
+</script>
+<script>
+(function(){
+'use strict';
+const T=window.TS;
+const KEY='mts_v1';
+// ---------------- i18n ----------------
+const I={
+am:{app:'የመሳሪያ ሰዓት መዝጋቢ',sites:'ቦታዎች',db:'መዝገብ',settings:'ቅንብር',back:'ተመለስ',save:'አስቀምጥ',cancel:'ሰርዝ',del:'ሰርዝ',edit:'አርም',add:'ጨምር',close:'ዝጋ',
+setupT:'የመጀመሪያ ዝግጅት',company:'የድርጅት ስም',yourName:'የእርስዎ ስም (ገቢ አድራጊ)',lang:'ቋንቋ',start:'ጀምር',firstSite:'የመጀመሪያ ቦታ ስም',
+newSite:'አዲስ ቦታ',siteName:'የቦታ ስም',siteKind:'ዓይነት',factory:'ፋብሪካ',mine:'የማዕድን ሳይት',activeM:'ንቁ መሳሪያዎች',noSites:'ገና ቦታ የለም። ቦታ ይጨምሩ።',
+today:'ዛሬ',date:'ቀን',logged:'ተመዝግቧል',modeWeek:'ሳምንታዊ',modeRange:'የራስዎ ቀናት',showRep:'ሪፖርት አሳይ',fromD:'ከ',toD:'እስከ',weekOf:'በሳምንቱ ውስጥ ማንኛውንም ቀን ይምረጡ',qTW:'ይህ ሳምንት',qLW:'ያለፈው ሳምንት',q7:'ያለፉት 7 ቀናት',q30:'ያለፉት 30 ቀናት',qTM:'ይህ ወር',weekRep:'ሳምንታዊ ሪፖርት',rangeRep:'ሪፖርት',badRange:'የመጨረሻ ቀን ከመጀመሪያው ቀን ይቀድማል',tooLong:'ከ400 ቀን በላይ መምረጥ አይቻልም',weekSet:'ሳምንት የሚጀምረው',wkMon:'ሰኞ',wkSun:'እሑድ',sumLine:'{s} ቦታዎች · {m} መሳሪያዎች',sumMiss:'ዛሬ {n} ያልተመዘገበ',sumOk:'ዛሬ ሁሉም ተመዝግቧል',logNext:'ሰዓት መዝግብ',missing:'አልተመዘገበም',addMachine:'መሳሪያ ጨምር',moveMachine:'መሳሪያ አዛውር',report:'ወርሃዊ ሪፖርት',noActive:'በዚህ ቀን በዚህ ቦታ ንቁ መሳሪያ የለም።',
+logHours:'ሰዓት መመዝገቢያ',machine:'መሳሪያ',operator:'ኦፕሬተር',driver:'ሹፌር',person:'ኦፕሬተር / ሹፌር',defP:'ነባሪ',start:'የመጀመሪያ ሰዓት',end:'የመጨረሻ ሰዓት',gross:'ጠቅላላ',idle:'የቆመ ሰዓት',net:'የተጣራ',hrs:'ሰዓት',
+mStart:'ሜትር መጀመሪያ',mEnd:'ሜትር መጨረሻ',stop:'የመቆም ምክንያት',fuel:'ነዳጅ (ሊትር)',notes:'ማስታወሻ',none:'—',
+s1:'ጥገና',s10:'ብልሽት',otherTx:'ምክንያቱን ይጻፉ',nwOtherHint:'«ሌላ» ከሆነ ምክንያቱን ይጻፉ',s2:'ነዳጅ መሙላት',s3:'የአየር ሁኔታ',s4:'ሥራ መጠበቅ',s5:'እረፍት / ርክክብ',s6:'ደኅንነት',s7:'ሌላ',
+errors:'ስህተት',warns:'ማስጠንቀቂያ',saved:'ተቀምጧል',deleted:'ተሰርዟል',confirmDel:'ይህን መዝገብ ይሰረዝ?',yes:'አዎ',
+noSite:'ቦታ ይምረጡ',noMachine:'መሳሪያ ይምረጡ',noDate:'ቀን ይምረጡ',badStart:'የመጀመሪያ ሰዓት ልክ አይደለም (ሰዓት:ደቂቃ፣ ለምሳሌ 08:00)',badEnd:'የመጨረሻ ሰዓት ልክ አይደለም (ለምሳሌ 17:00)',badIdle:'የቆመ ሰዓት ልክ አይደለም',monthClosed:'ይህ ወር ተዘግቷል። ለመቀየር በሪፖርቱ ወሩን እንደገና ይክፈቱ።',addFuelLine:'+ ነዳጅ ጨምር',fuelDay:'የዛሬ የዚህ መሳሪያ ነዳጅ (ሊትር)',lph:'ሊ/ሰዓት',fuelRateWarn:'የነዳጅ ፍጆታ በሰዓት ከማሽኑ የተለመደ የተለየ ነው',noWorkB:'ዛሬ ሥራ የለም',nwReason:'ሥራ ያልነበረበት ምክንያት',notWorking:'ሥራ የለም',noReasonPick:'ምክንያት ይምረጡ',closeDay:'ቀኑን ዝጋ',dayClosed:'ቀኑ ተዘግቷል ✓',reopenDay:'እንደገና ክፈት',closeNeed:'ገና ያልተመዘገቡ:',s8:'ኦፕሬተር የለም',s9:'በዓል / የዕረፍት ቀን',closeMonth:'ወሩን ዝጋ',monthIsClosed:'ወሩ ተዘግቷል',reopenMonth:'ወሩን እንደገና ክፈት',reasonWhy:'ለምን ይከፈታል? (ግዴታ)',closeMonthNeed:'መዝጋት አይቻልም፤ መዝገብ የሌለባቸው መሳሪያዎች:',machSum:'የመሳሪያ ማጠቃለያ',cDays:'ቀናት',cSched:'የታቀደ',cWork:'የሠራ',cMaint:'ጥገና',cStand:'መጠባበቅ',cPA:'ዝግጁነት %',cUA:'የዝግጁነት አጠቃቀም %',cUt:'አጠቃቀም %',cFuelL:'ነዳጅ ሊ',schedH:'በቀን የታቀደ ሰዓት',storage:'የመረጃ ጥበቃ',stOk:'የተጠበቀ ነው፤ ስልኩ መረጃውን ያቆየዋል',stNo:'አልተጠበቀም፤ ቦታ ሲያንስ አሳሹ መረጃ ሊሰርዝ ይችላል። ብዙ ጊዜ ባክአፕ ያጋሩ፣ መተግበሪያውንም ወደ መነሻ ገጽ ያክሉ።',stNA:'አይታወቅም',hNoWork:'ሥራ የለም',hMClose:'ወር ተዘጋ',hMReopen:'ወር እንደገና ተከፈተ',ethNote:'ሰዓት በኢትዮጵያ አቆጣጠር ነው (ቀኑ በ12:00 ማለዳ ይጀምራል = 6:00 ማለዳ ዓለም አቀፍ)',theme:'ገጽታ',themeAuto:'በስልኩ መሠረት',themeLight:'ብርሃን',themeDark:'ጨለማ',t_factory:'ፋብሪካ',t_mine:'የማዕድን ሳይት',t_construction:'የግንባታ ቦታ',t_other:'ሌላ',siteTypes:'የቦታ ዓይነቶች',newType:'አዲስ የዓይነት ስም',addType:'ዓይነት ጨምር',typeUsed:'ይህ ዓይነት በአንድ ቦታ ላይ ጥቅም ላይ ነው',typeBuiltin:'ዝግጁ ዓይነቶች',typeCustom:'የራስዎ ዓይነቶች',dailyRep:'የዕለት ሪፖርት',modeDay:'ዕለታዊ',modeMonth:'ወርሃዊ',stopsL:'የቆሙበት',fuelL:'ነዳጅ',noteL:'ማስታወሻ',dayTot:'የቀኑ ድምር',noRowsDay:'በዚህ ቀን መሳሪያ የለም',needName:'የቦታውን ስም ያስገቡ',sitesTab:'ቦታዎች',addSiteHint:'የመጀመሪያ ቦታዎን በመዝገብ ውስጥ በ«ቦታዎች» ትር ያክሉ',goDb:'ወደ መዝገብ ሂድ',clockSet:'ሰዓት የሚገባበት መንገድ',clockEth:'የኢትዮጵያ ሰዓት (ቀን / ሌሊት)',clock24:'24 ሰዓት',dayB:'ቀን',nightB:'ሌሊት',badStartE:'ሰዓቱን (1–12) ያስገቡና ቀን ወይም ሌሊት ይምረጡ',badEndE:'ሰዓቱን (1–12) ያስገቡና ቀን ወይም ሌሊት ይምረጡ',badStop:'ለእያንዳንዱ መስመር ምክንያትና ሰዓት (ሰዓት:ደቂቃ) ያስገቡ፤ «ሌላ» ከሆነ ምክንያቱን ይጻፉ',addStop:'+ ምክንያት ጨምር',reason:'ምክንያት',stopsT:'የመቆም ምክንያቶች',stopSum:'በምክንያት የቆመ ሰዓት',noReason:'ምክንያት የለም',
+sameTime:'መጀመሪያና መጨረሻ ሰዓት አንድ ናቸው',idleTooBig:'የቆመ ሰዓት ከጠቅላላ ሰዓት ይበልጣል',overlap:'ይህ መሳሪያ በዚህ ሰዓት በሌላ መዝገብ ተመዝግቧል',meterIncomplete:'ሁለቱንም የሜትር ንባቦች ያስገቡ',meterBackwards:'የሜትር መጨረሻ ከመጀመሪያ ያንሳል',
+meterDiff:'የሜትር ሰዓት ከጠቅላላ ሰዓት ይለያል',longShift:'ከአንድ ፈረቃ የረዘመ ሰዓት ነው',notAssigned:'ማሽኑ በዚህ ቦታ በዚህ ቀን አልተመደበም',
+nextDay:'ቀጣይ ቀን',existing:'ያሉ መሳሪያዎች',create:'አዲስ መሳሪያ ፍጠር',moveTo:'ወደ ቦታ',moveDate:'ከቀን',noOther:'ሌላ ቦታ የለም',
+vehKind:'ዓይነት',vehMachine:'መሳሪያ',vehTruck:'ተሽከርካሪ',vehHint:'መሳሪያ → ኦፕሬተር · ተሽከርካሪ → ሹፌር',machines:'መሳሪያ / ተሽከርካሪ',people:'ኦፕሬተር / ሹፌር',fuelT:'የዕለት ነዳጅ',litres:'ሊትር',addFuel:'ነዳጅ ጨምር',siteInfo:'የቦታ መረጃ',location:'አካባቢ',ownerName:'የባለቤት ስም',ownerPhone:'የባለቤት ስልክ',ownerCompany:'የባለቤት ድርጅት',startDate:'በዚህ ቦታ የሚጀምርበት ቀን',changeDate:'ቀን አስቀምጥ',code:'ኮድ / መለያ',type:'ዓይነት',model:'ሞዴል',plate:'የሰሌዳ ቁጥር',serial:'ተከታታይ ቁጥር (S/N)',chassis:'የሻሲ ቁጥር',own:'ባለቤትነት',owned:'የራስ',rental:'ኪራይ',isTruck:'ተሽከርካሪ (ሹፌር)',hasMeter:'የሰዓት ሜትር አለው',retired:'ከአገልግሎት ውጭ',
+pName:'ስም',pRole:'ሚና',sitesList:'ቦታዎች',assigned:'ተመድቧል',remove:'ከቦታው አውጣ',removeDate:'የመጨረሻ የሥራ ቀን',
+month:'ወር',year:'ዓመት',oDate:'ቀን',opr:'ኦፕሬተር/ሹፌር',gr:'ጠቅላላ',nt:'የተጣራ',subtotal:'ድምር',total:'ጠቅላላ ድምር',
+sigKeeper:'የሰዓት መዝጋቢ',sigSup:'የሳይት ሱፐርቫይዘር',printB:'አትም / PDF አስቀምጥ',csvB:'ወደ Excel (CSV)',gen:'የተዘጋጀበት',readonly:'ያለፈ ወር — ለማንበብ ብቻ',noRows:'በዚህ ወር መዝገብ የለም',period:'ጊዜ',
+thr:'የማስጠንቀቂያ ወሰኖች',maxG:'ከዚህ ሰዓት በላይ ጠቅላላ → ማስጠንቀቂያ',meterTol:'የሜትር ልዩነት (ሰዓት)',opt:'አማራጭ መስኮች',useMeter:'የሰዓት ሜትር',useStop:'የመቆም ምክንያት',useFuel:'ነዳጅ',
+backup:'ምትኬ',exportB:'ምትኬ አውጣ (JSON)',importB:'ምትኬ መልስ',pasteHere:'የምትኬ ጽሑፍ እዚህ ይለጥፉ',restore:'መልስ',copy:'ቅዳ',copied:'ተቀድቷል',hist:'የለውጥ ታሪክ',hAdd:'ተጨመረ',hEdit:'ተስተካክሏል',hDelete:'ተሰርዟል',
+assign:'ኦፕሬተር/ሹፌር መመደብ',wipeT:'የሙከራ ዳታ ማጥፋት',wipeLogs:'ሁሉንም መዝገቦች ሰርዝ (ቦታዎች፣ መሳሪያዎች፣ ሰዎች ይቀራሉ)',wipeAll:'ሁሉንም ሰርዝና እንደገና ጀምር',pressAgain:'ለማረጋገጥ እንደገና ይጫኑ',busyP:'{p} አስቀድሞ ለ{m} ተመድቧል። መጀመሪያ በዚያ መሳሪያ ላይ «ወደ ሌላ መሳሪያ ተዛወረ» ይጠቀሙ።',moveWarn:'{y} መሳሪያ አይኖረውም። ለማረጋገጥ እንደገና «ተግብር» ይጫኑ።',notesT:'{p} ከአንድ በላይ መሳሪያ ተመድቦ ነበር። ከ{m} ተወግዷል። የመመደቢያ ገጹን ያረጋግጡ።',dismiss:'ተረድቻለሁ',hS:'መጀመሪያ',hE:'መጨረሻ',since:'ከ',noPerson:'ሰው አልተመደበም',assignPerson:'ሰው መድብ',movedTo:'ወደ ሌላ መሳሪያ ተዛወረ',leftCo:'ከኩባንያ ወጣ',tempOn:'ለጊዜው በሌላ መሳሪያ',toMachine:'ወደ መሳሪያ',fromD:'ከቀን',toD:'እስከ ቀን',history:'ታሪክ',reportsTab:'ሪፖርት',eqL:'መሳሪያ',allEq:'ሁሉም',noneEq:'ምንም',reasonL:'ምክንያት',idleWhy:'የቆመበት ምክንያት',client:'ደንበኛ / ባለቤት',prepBy:'ያዘጋጀው',sigClient:'የደንበኛ ተወካይ',sumEq:'መሳሪያዎች',sumEnt:'መዝጋቢዎች',sumDays:'የሥራ ቀናት',schedPerDay:'የታቀደ ሰዓት በቀን',site:'ቦታ',pickBackup:'የምትኬ ፋይል ምረጥ',pasteInstead:'ወይም የምትኬ ጽሑፍ ይለጥፉ',installB:'ይህን ምትኬ ጫን',replaceWarn:'በዚህ መሳሪያ ላይ ያለውን ሁሉንም ዳታ ይተካል።',bkSum:'{c} · {s} ቦታዎች · {m} መሳሪያዎች · {l} መዝገቦች',entAfter:'የዚህ መሳሪያ {n} መዝገቦች ከ{d} ጀምሮ በዚህ ቦታ አሉ። በኋላ ቀን ያዛውሩ ወይም መዝገቦቹን መጀመሪያ ይሰርዙ።',entBefore:'ይህ መሳሪያ ከዚህ የመጀመሪያ ቀን በፊት በዚህ ቦታ መዝገቦች አሉት (የመጀመሪያው፦ {d})። ቀደም ያለ ቀን ይምረጡ።',atOther:'ከዚህ ቀን ጀምሮ በ{s} ተመድቧል። መጀመሪያ በዚያ ቦታ «መሳሪያ አዛውር» ይጠቀሙ።',atSite:'በ',machinesHere:'በዚህ ቦታ ያሉ መሳሪያዎች',siteHist:'የቦታ ታሪክ',siteHistNone:'እስካሁን ወደ ቦታ አልተመደበም።',presentD:'እስካሁን',apply:'ተግብር',diffPerson:'ዛሬ ሌላ ሰው',assignedP:'የተመደበ',subNote:'* ምትክ ሰው (ያልተመደበ)',missingT:'የወሩ መጨረሻ ፍተሻ',noneMissing:'ሁሉም ተመዝግቧል',personOverlap:'ይህ ሰው በዚህ ሰዓት በሌላ መሳሪያ ተመዝግቧል',noPersonW:'ለዚህ መሳሪያ በዚህ ቀን ሰው አልተመደበም',shareB:'ምትኬ አጋራ',autoCopies:'አውቶማቲክ ቅጂዎች (በስልኩ ላይ)',restoreCopy:'መልስ',backupOld:'ምትኬ ከ7 ቀን በላይ አልተጋራም — ምትኬ ያጋሩ',backupNever:'ምትኬ ገና አልተጋራም — ምትኬ ያጋሩ',entries:'መዝገቦች',leftTag:'ወጥቷል',pickPerson:'ሰው ይምረጡ',dlFail:'ማውረድ አልተቻለም — ከታች ያለውን ጽሑፍ ይቅዱ',plain:'ጽሑፍ',bad:'ልክ ያልሆነ ምትኬ',confirmRestore:'አሁን ያለው ዳታ ይተካል። ይቀጥል?',
+missingNote:'ያልተመዘገቡ ቀናት (ማሽኑ ሳይሠራ ቀርቶ ሊሆን ይችላል)',printNote:'ማተም በዚህ እይታ ካልሰራ ገጹን በአሳሽ ይክፈቱና Ctrl+P ይጠቀሙ።',viewCsv:'CSV ጽሑፍ'},
+en:{app:'Equipment Timesheet',sites:'Sites',db:'Registry',settings:'Settings',back:'Back',save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',add:'Add',close:'Close',
+setupT:'First-time setup',company:'Company name',yourName:'Your name (entered by)',lang:'Language',start:'Start',firstSite:'First site name',
+newSite:'New site',siteName:'Site name',siteKind:'Type',factory:'Factory',mine:'Mining site',activeM:'active equipment',noSites:'No sites yet. Add a site.',
+today:'Today',date:'Date',logged:'Logged',modeWeek:'Weekly',modeRange:'Custom',showRep:'Show report',fromD:'From',toD:'To',weekOf:'Pick any day in the week',qTW:'This week',qLW:'Last week',q7:'Last 7 days',q30:'Last 30 days',qTM:'This month',weekRep:'Weekly report',rangeRep:'Report',badRange:'The end date is before the start date',tooLong:'Choose at most 400 days',weekSet:'Week starts on',wkMon:'Monday',wkSun:'Sunday',sumLine:'{s} sites · {m} equipment',sumMiss:'{n} not logged today',sumOk:'All logged today',logNext:'Log hours',missing:'Not logged',addMachine:'Add equipment',moveMachine:'Move equipment',report:'Monthly report',noActive:'No active equipment at this site on this date.',
+logHours:'Log hours',machine:'Equipment',operator:'Operator',driver:'Driver',person:'Operator / Driver',defP:'default',start:'Start time',end:'End time',gross:'Gross',idle:'Idle (h)',net:'Net',hrs:'h',
+mStart:'Meter start',mEnd:'Meter end',stop:'Stop reason',fuel:'Fuel (litres)',notes:'Notes',none:'—',
+s1:'Maintenance',s10:'Breakdown',otherTx:'Write the reason',nwOtherHint:'If Other, write the reason',s2:'Refuelling',s3:'Weather',s4:'Waiting for work',s5:'Operator break / handover',s6:'Safety',s7:'Other',
+errors:'Errors',warns:'Warnings',saved:'Saved',deleted:'Deleted',confirmDel:'Delete this entry?',yes:'Yes',
+noSite:'Choose a site',noMachine:'Choose equipment',noDate:'Choose a date',badStart:'Start time is not valid (HH:MM, e.g. 08:00)',badEnd:'End time is not valid (e.g. 17:00)',badIdle:'Idle hours is not valid',monthClosed:'This month is closed. Reopen it in the report to change entries.',addFuelLine:'+ Add fuel',fuelDay:'Fuel for this equipment today (litres)',lph:'L/h',fuelRateWarn:'Fuel per hour differs from this equipment\'s usual',noWorkB:'No work today',nwReason:'Reason for no work',notWorking:'No work',noReasonPick:'Choose a reason',closeDay:'Close the day',dayClosed:'Day closed ✓',reopenDay:'Reopen',closeNeed:'Not logged yet:',s8:'No operator',s9:'Holiday / day off',closeMonth:'Close the month',monthIsClosed:'Month closed',reopenMonth:'Reopen the month',reasonWhy:'Why reopen? (required)',closeMonthNeed:'Cannot close. Equipment with missing days:',machSum:'Equipment summary',cDays:'Days',cSched:'Sched.',cWork:'Worked',cMaint:'Maint.',cStand:'Standby',cPA:'Avail. %',cUA:'Use of avail. %',cUt:'Util. %',cFuelL:'Fuel L',schedH:'Scheduled hours per day',storage:'Data protection',stOk:'Protected: the phone will keep the data',stNo:'Not protected: the browser may delete data when space is low. Share a backup often and add the app to the Home screen.',stNA:'Unknown',hNoWork:'No work',hMClose:'Month closed',hMReopen:'Month reopened',ethNote:'Times are in Ethiopian local time (the day starts at sunrise: 12:00 = 6:00 AM international)',theme:'Appearance',themeAuto:'Automatic (follows the phone)',themeLight:'Light',themeDark:'Dark',t_factory:'Factory',t_mine:'Mining site',t_construction:'Construction site',t_other:'Other',siteTypes:'Site types',newType:'New type name',addType:'Add type',typeUsed:'This type is used by a site',typeBuiltin:'Built-in types',typeCustom:'Your own types',dailyRep:'Daily report',modeDay:'Daily',modeMonth:'Monthly',stopsL:'Stops',fuelL:'Fuel',noteL:'Note',dayTot:'Day total',noRowsDay:'No equipment on this day',needName:'Enter the site name',sitesTab:'Sites',addSiteHint:'Add your first site in Registry, on the Sites tab',goDb:'Go to Registry',clockSet:'Time entry',clockEth:'Ethiopian clock (Day / Night)',clock24:'24-hour',dayB:'Day',nightB:'Night',badStartE:'Enter the time (1–12) and choose Day or Night',badEndE:'Enter the time (1–12) and choose Day or Night',badStop:'Each stop line needs a reason and time (hh:mm); "Other" needs a written reason',addStop:'+ Add reason',reason:'Reason',stopsT:'Stop reasons',stopSum:'Stop hours by reason',noReason:'No reason',
+sameTime:'Start and end time are the same',idleTooBig:'Idle hours are more than gross hours',overlap:'This equipment already has an entry that overlaps this time',meterIncomplete:'Enter both meter readings',meterBackwards:'Meter end is lower than meter start',
+meterDiff:'Meter hours differ from gross hours',longShift:'Longer than a normal shift',notAssigned:'Equipment is not assigned to this site on this date',
+nextDay:'next day',existing:'Existing equipment',create:'Create new equipment',moveTo:'Move to site',moveDate:'From date',noOther:'No other site',
+vehKind:'Kind',vehMachine:'Equipment',vehTruck:'Truck',vehHint:'Equipment takes an operator · Truck takes a driver',machines:'Equipment / Truck',people:'Operator / Driver',fuelT:'Daily fuel',litres:'Litres',addFuel:'Add fuel',siteInfo:'Site information',location:'Location',ownerName:'Owner name',ownerPhone:'Owner phone',ownerCompany:'Owner company',startDate:'Start date at this site',changeDate:'Save date',noActiveHint:'Equipment may have been added to this site later. Change their start date in Registry > Equipment / Truck.',badLitres:'Enter litres greater than 0',tooMuch:'Too many litres for one entry',fuelSummary:'Fuel (litres)',fuelDeleteQ:'Press again to delete',code:'Code / ID',type:'Type',model:'Model',plate:'Plate No.',serial:'S/N (serial number)',chassis:'Chassis No.',own:'Ownership',owned:'Owned',rental:'Rental',isTruck:'Truck (has a driver)',hasMeter:'Has an hour meter',retired:'Out of service',
+pName:'Name',pRole:'Role',sitesList:'Sites',assigned:'Assigned',remove:'Remove from site',removeDate:'Last working day',
+month:'Month',year:'Year',oDate:'Date',opr:'Operator/Driver',gr:'Gross',nt:'Net',subtotal:'Subtotal',total:'Site total',
+sigKeeper:'Timekeeper',sigSup:'Site supervisor',printB:'Print / Save as PDF',csvB:'Export to Excel (CSV)',gen:'Generated',readonly:'Past month — read only',noRows:'No entries this month',period:'Period',
+thr:'Warning thresholds',maxG:'Warn when gross is above (h)',meterTol:'Meter difference tolerance (h)',opt:'Optional fields',useMeter:'Hour meter',useStop:'Stop reason',useFuel:'Fuel',
+backup:'Backup',exportB:'Export backup (JSON)',importB:'Restore backup',pasteHere:'Paste backup text here',restore:'Restore',copy:'Copy',copied:'Copied',hist:'Change history',hAdd:'added',hEdit:'edited',hDelete:'deleted',
+wipeT:'Erase test data',wipeLogs:'Erase all entries (keep sites, equipment, people)',wipeAll:'Erase everything and start over',pressAgain:'Press again to confirm',busyP:'{p} is already assigned to {m}. Use "Moved to other equipment" on that equipment first.',moveWarn:'{y} will have no equipment. Press Apply again to confirm.',notesT:'{p} was assigned to more than one item of equipment. Removed from: {m}. Check the Assign page.',dismiss:'Understood',hS:'Start',hE:'End',since:'Since',assign:'Assign',noPerson:'No operator assigned',assignPerson:'Assign a person',movedTo:'Moved to other equipment',leftCo:'Left the company',tempOn:'Temporarily on other equipment',toMachine:'To equipment',fromD:'From date',toD:'Until date',history:'History',reportsTab:'Reports',eqL:'Equipment',allEq:'All',noneEq:'None',reasonL:'Reason',idleWhy:'Idle reason',client:'Client / owner',prepBy:'Prepared by',sigClient:'Client representative',sumEq:'Equipment',sumEnt:'Entries',sumDays:'Working days',schedPerDay:'Scheduled hours per day',site:'Site',pickBackup:'Choose backup file',pasteInstead:'Or paste backup text',installB:'Install this backup',replaceWarn:'This replaces all data on this device.',bkSum:'{c} · {s} sites · {m} equipment · {l} entries',entAfter:'{n} entries of this equipment exist at this site from {d} onward. Move on a later date, or delete those entries first.',entBefore:'This equipment has entries at this site before that start date (first: {d}). Choose an earlier date.',atOther:'Already at {s} from that date. Use "Move equipment" on that site first.',atSite:'at',machinesHere:'Equipment at this site',siteHist:'Site history',siteHistNone:'Not assigned to any site yet.',presentD:'present',apply:'Apply',diffPerson:'Different person today',assignedP:'assigned',subNote:'* Substitute person (not the assigned one)',missingT:'Month-end check',missingNote:'Days not logged (the equipment may simply not have worked)',noneMissing:'Everything is logged',personOverlap:'This person already has an entry on other equipment at this time',noPersonW:'No person is assigned to this equipment on this date',shareB:'Backup and share',autoCopies:'Automatic copies (on this phone)',restoreCopy:'Restore',backupOld:'No backup shared for over 7 days — share a backup',backupNever:'No backup shared yet — share a backup',entries:'entries',leftTag:'left',pickPerson:'Choose a person',dlFail:'Download not possible here — copy the text below',plain:'Text',bad:'Invalid backup',confirmRestore:'This replaces the current data. Continue?',
+printNote:'If printing does not work in this view, open the page in a browser and press Ctrl+P.',viewCsv:'CSV text'}
+};
+const EM={am:['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜን'],
+en:['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miyazia','Ginbot','Sene','Hamle','Nehase','Pagume']};
+// ---------------- state ----------------
+let S=load();
+function migrate(o){if(!o.pa){o.pa=[];o.machines.forEach(m=>{if(m.personId)o.pa.push({id:T.uid('pa'),machineId:m.id,personId:m.personId,from:'2000-01-01',to:null})})}if(o.lastBackup==null)o.lastBackup=0;o.fuel=o.fuel||[];if(!o.fuelMig){o.logs.forEach(l=>{if(l.fuel>0){o.fuel.push({id:T.uid('f'),siteId:l.siteId,machineId:l.machineId,date:l.date,litres:l.fuel,note:'',by:l.by,ts:l.ts});l.fuel=null}});o.fuelMig=1}return o}
+const yearStartIso=()=>T.ethToIso(T.isoToEth(T.todayIso()).y,1,1);
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=migrate(JSON.parse(r));if(o&&o.v===1){fixConflicts(o);return o}}}catch(e){}return T.newState()}
+function fixConflicts(o){const d=T.resolveConflicts(o);if(d.length){o.notes=(o.notes||[]).concat(d.map(a=>({personId:a.personId,machineId:a.machineId})))}}
+const fillT=(k,v)=>Object.keys(v).reduce((s,x)=>s.replace('{'+x+'}',v[x]),t(k));
+const BAK='mts_bak';
+function snapshot(){try{let arr=[];try{arr=JSON.parse(localStorage.getItem(BAK)||'[]')}catch(e){}const d=T.todayIso();const old=arr.find(x=>x.d===d);if(old&&S.logs.length<old.n&&(old.n-S.logs.length>=3||S.logs.length===0)){arr=arr.filter(x=>x.d!==d+'*');old.d=d+'*'}else arr=arr.filter(x=>x.d!==d);arr.push({d,n:S.logs.length,s:JSON.stringify(S)});arr=arr.slice(-14);
+try{localStorage.setItem(BAK,JSON.stringify(arr))}catch(e){arr=arr.slice(-3);try{localStorage.setItem(BAK,JSON.stringify(arr))}catch(e2){}}}catch(e){}}
+function copies(){try{return JSON.parse(localStorage.getItem(BAK)||'[]').slice().reverse()}catch(e){return[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}snapshot()}
+const $=i=>document.getElementById(i);
+try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(p=>p?p:navigator.storage.persist()).then(p=>{ui.persisted=p?'ok':'no'}).catch(()=>{})}}catch(e){}
+function backupDue(){if(!S.logs.length)return null;if(!S.lastBackup)return 'backupNever';return Date.now()-S.lastBackup>7*864e5?'backupOld':null}
+function dsel(id,iso){const e=T.isoToEth(iso);const y0=T.isoToEth(T.todayIso()).y;const o=(a,b,sel,fn)=>{let r='';for(let i=a;i<=b;i++)r+='<option value="'+i+'"'+(i===sel?' selected':'')+'>'+fn(i)+'</option>';return r};
+return '<div class="g3"><select id="'+id+'_d">'+o(1,30,e.d,i=>i)+'</select><select id="'+id+'_m">'+o(1,13,e.m,i=>EM[lang()][i-1])+'</select><select id="'+id+'_y">'+o(Math.min(y0-25,e.y),Math.max(y0+5,e.y),e.y,i=>i)+'</select></div>'}
+function rdsel(id){const y=+$(id+'_y').value,m=+$(id+'_m').value,d=Math.min(+$(id+'_d').value,T.daysInMonth(y,m));return T.ethToIso(y,m,d)}
+const lang=()=>S.settings.lang||'am';
+const t=k=>(I[lang()][k]!==undefined?I[lang()][k]:(I.en[k]!==undefined?I.en[k]:k));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=iso=>{const e=T.isoToEth(iso);return e.d+' '+EM[lang()][e.m-1]+' '+e.y};
+const hh=min=>T.fmtHM(min);
+let ui={screen:'sites',siteId:null,date:T.todayIso(),form:null,mach:null,tab:'machines',rep:null,dbEdit:null,toast:'',showHist:false,box:null,tabAdd:'existing'};
+const app=document.getElementById('app');
+function go(patch){Object.assign(ui,patch);render()}
+function toast(m){ui.toast=m;render();setTimeout(()=>{if(ui.toast===m){ui.toast='';const x=document.querySelector('.toast');if(x)x.remove()}},2200)}
+function mName(m){return m.code+(m.type?' · '+m.type:'')}
+function personLabel(m){const id=T.personFor(S,m.id,ui.date||T.todayIso());const p=T.personById(S,id);return p?p.name:t('noPerson')}
+// ---------------- views ----------------
+function topbar(title,sub,back){return '<header class="top">'+(back?'<button class="back" data-act="'+back+'" aria-label="'+t('back')+'">‹</button>':'')+'<h1>'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</h1><button class="thm" data-act="themetoggle" aria-label="'+t('theme')+'">'+(isDark()?'☀':'☾')+'</button></header>'}
+function navbar(){const s=ui.screen;const on=k=>(k==='sites'&&['sites','site','log','addm','movem','fuel','siteinfo'].includes(s))||(k==='reports'&&s==='report')||(k==='db'&&s==='db')||(k==='settings'&&s==='settings')?' on':'';
+return '<nav class="bar"><div><button class="'+on('sites')+'" data-act="nav" data-v="sites">'+t('sites')+'</button><button class="'+on('reports')+'" data-act="nav" data-v="reports">'+t('reportsTab')+'</button><button class="'+on('db')+'" data-act="nav" data-v="db">'+t('db')+'</button><button class="'+on('settings')+'" data-act="nav" data-v="settings">'+t('settings')+'</button></div></nav>'}
+function vSetup(){const f=ui.setup||(ui.setup={company:'',by:'',lang:'am',site:'',kind:'factory'});
+return topbar(I.am.app+' · '+I.en.app)+'<main><h2>'+I.am.setupT+' / '+I.en.setupT+'</h2><div class="card">'+
+'<label>'+I.am.lang+' / '+I.en.lang+'</label><div class="seg"><button data-act="setlang" data-v="am" class="'+(f.lang==='am'?'on':'')+'">አማርኛ</button><button data-act="setlang" data-v="en" class="'+(f.lang==='en'?'on':'')+'">English</button></div>'+
+'<label>'+I[f.lang].company+'</label><input id="su_company" value="'+esc(f.company)+'">'+
+'<label>'+I[f.lang].yourName+'</label><input id="su_by" value="'+esc(f.by)+'">'+
+'<label>'+I[f.lang].firstSite+'</label><input id="su_site" value="'+esc(f.site)+'"><label>'+I[f.lang].siteKind+'</label><select id="su_kind">'+typeOpts(f.kind||'factory',f.lang)+'</select><div id="su_msg"></div>'+
+'<button class="p full" style="margin-top:16px" data-act="finishsetup">'+I[f.lang].start+'</button></div></main>'}
+const ICO={factory:'<path d="M3 21V10l6 4v-4l6 4V6h3v15z"/><path d="M7 17h2M12 17h2"/>',mine:'<path d="M2 20l7-12 4 6 3-4 6 10z"/>',construction:'<path d="M5 21V4h11M5 8h14M16 4v6M14 10h4v3h-4zM3 21h10"/>',other:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6M12 9v6"/>',excavator:'<path d="M3 19h11v-4H3zM5 21h7M8 15V9h4l5-5 3 3-4 4"/><path d="M17 11l3 5h-3"/>',truck:'<path d="M2 7h11v9H2zM13 10h5l3 3v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',loader:'<path d="M5 10h8v6H5zM13 12l5-3v6M18 8h3v8h-3z"/><circle cx="7" cy="18" r="2"/><circle cx="12" cy="18" r="2"/>',generator:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',pump:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',gear:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>'};
+const CLR={factory:1,mine:2,construction:3,other:4,excavator:2,truck:3,loader:6,generator:5,pump:7,gear:4,crane:1};
+function badge(icon,clr){return '<span class="bdg" style="--cc:var(--c'+clr+')"><svg viewBox="0 0 24 24">'+(ICO[icon]||ICO.gear)+'</svg></span>'}
+function siteIcon(k){const ic=ICO[k]?k:'other';let c=CLR[k];if(!c){let h=0;String(k).split('').forEach(ch=>h=(h*31+ch.charCodeAt(0))%997);c=5+h%4}return {ic,c}}
+function machCat(m){const x=((m.type||'')+' '+(m.model||'')).toLowerCase();
+if(/excavat|ኤክስካቫተር|ቁፋሮ|digger/.test(x))return 'excavator';
+if(/loader|ሎደር|dozer|ዶዘር|grader|ግሬደር|backhoe|roller|ሮለር/.test(x))return 'loader';
+if(/crane|ክሬን|fork/.test(x))return 'construction';
+if(/generator|ጄነሬተር|ጀነሬተር|ጄኔሬተር/.test(x))return 'generator';
+if(/pump|ፓምፕ/.test(x))return 'pump';
+if(/truck|dump|tipper|lorry|ትራክ|ገልባጭ|ሲኖ|howo|fmx/.test(x)||m.kind==='truck')return 'truck';
+return 'gear'}
+const SC_MAP=[7,3,6,5,2,8,1,4];
+function siteCls(x){return typeof x.color==='number'?'k'+x.color:'kh'}
+function siteSty(x){return typeof x.color==='number'?'--cc:var(--c'+SC_MAP[x.color-1]+')':'--h:'+String(x.color).slice(1)+';--cc:hsl('+String(x.color).slice(1)+' 55% 48%)'}
+function vSites(){
+const iso=T.todayIso();
+let h=topbar(t('app'),S.settings.company)+'<main>';
+if(S.notes&&S.notes.length){const g={};S.notes.forEach(n=>{(g[n.personId]=g[n.personId]||[]).push(n.machineId)});
+Object.keys(g).forEach(pid=>{const p=T.personById(S,pid);h+='<div class="msg w">'+esc(fillT('notesT',{p:p?p.name:'?',m:g[pid].map(id=>{const m=T.machineById(S,id);return m?m.code:'?'}).join(', ')}))+'</div>'});
+h+='<button class="full" style="margin-bottom:10px" data-act="dismissnotes">'+t('dismiss')+'</button>'}
+const bk=backupDue();if(bk)h+='<div class="msg w">'+t(bk)+'</div>';
+if(S.sites.length){let eq=0,ms=0;S.sites.forEach(x=>{const a=T.activeMachines(S,x.id,iso).length;eq+=a;if(a)ms+=T.missingLogs(S,x.id,iso).length});h+='<div class="sumband"><small>'+esc(fmtDate(iso))+'</small><b>'+esc(fillT('sumLine',{s:S.sites.length,m:eq}))+'</b><span class="miss">'+esc(ms?fillT('sumMiss',{n:ms}):t('sumOk'))+'</span></div>'}
+if(!S.sites.length)h+='<div class="msg w">'+t('addSiteHint')+'</div><button class="p full" data-act="gotodbsites">'+t('goDb')+'</button>';
+S.sites.forEach(s=>{const n=T.activeMachines(S,s.id,iso).length;const miss=T.missingLogs(S,s.id,iso).length;const si=siteIcon(s.kind);
+const tot=S.logs.filter(l=>l.siteId===s.id&&l.date===iso).reduce((a,l)=>a+l.netMin,0);const cl=n&&T.isDayClosed(S,s.id,iso);
+h+='<button class="item sitec '+siteCls(s)+'" style="'+siteSty(s)+'" data-act="opensite" data-id="'+s.id+'">'+badge(si.ic,si.c)+'<span class="sp"><b>'+esc(s.name)+'</b><span class="mut">'+esc(typeName(s.kind))+(s.location?' · '+esc(s.location):'')+'</span><span class="mut">'+n+' '+t('activeM')+(n?' · '+t('today')+' '+hh(tot):'')+'</span></span>'+(cl?'<span class="pill m">'+t('dayClosed')+'</span>':(n&&miss?'<span class="pill w">'+miss+' '+t('missing')+'</span>':(n?'<span class="pill ok">✓</span>':'')))+'<span class="chev">›</span></button>'});
+h+='</main>'+navbar();return h}
+function dateBar(){const e=T.isoToEth(ui.date);const y0=T.isoToEth(T.todayIso()).y;
+const opt=(a,b,sel,fn)=>{let o='';for(let i=a;i<=b;i++)o+='<option value="'+i+'"'+(i===sel?' selected':'')+'>'+fn(i)+'</option>';return o};
+return '<div class="g3"><select id="d_d" data-act="datechg">'+opt(1,T.daysInMonth(e.y,e.m),e.d,i=>i)+'</select><select id="d_m" data-act="datechg">'+opt(1,13,e.m,i=>EM[lang()][i-1])+'</select><select id="d_y" data-act="datechg">'+opt(y0-25,y0+5,e.y,i=>i)+'</select></div>'}
+function vSite(){const s=T.siteById(S,ui.siteId);const iso=ui.date;const act=T.activeMachines(S,s.id,iso);
+let h=topbar(s.name,fmtDate(iso),'nav" data-v="sites')+'<main><div class="card"><label style="margin-top:0">'+t('date')+'</label>'+dateBar()+(iso!==T.todayIso()?'<button style="margin-top:8px" data-act="todaydate">'+t('today')+'</button>':'')+'</div>';
+if(!act.length)h+='<div class="msg w">'+t('noActive')+(S.assigns.some(a=>a.siteId===s.id)?' '+t('noActiveHint'):'')+'</div>';
+act.forEach(m=>{const ls=S.logs.filter(l=>l.siteId===s.id&&l.machineId===m.id&&l.date===iso);const tot=ls.reduce((a,l)=>a+l.netMin,0);
+const nw=ls.length?null:T.noWorkFor(S,s.id,m.id,iso);
+const mc=machCat(m);h+='<div class="mcard '+(ls.length?'s-ok':(nw?'s-m':'s-w'))+'"><button class="item" data-act="openlog" data-m="'+m.id+'">'+badge(mc,CLR[mc]||4)+'<span class="sp"><b>'+esc(mName(m))+'</b><span class="mut">'+esc(personLabel(m))+' · '+(m.own==='rental'?t('rental'):t('owned'))+'</span></span>'+(ls.length?'<span class="pill ok">'+hh(tot)+'</span>':(nw?'<span class="pill m">'+t('notWorking')+' · '+esc(nw.code==='7'&&nw.text?nw.text:t('s'+nw.code))+'</span>':'<span class="pill w">'+t('missing')+'</span>'))+'<span class="chev">›</span></button><div class="mbar"><i'+(nw?' class="nw" style="width:100%"':' style="width:'+Math.min(100,Math.round(tot/((S.settings.schedH||10)*60)*100))+'%"')+'></i></div>';
+ls.forEach(l=>{h+='<button class="mrow" data-act="editlog" data-id="'+l.id+'"><span class="sp mut">'+fmtClock(l.startMin)+'–'+fmtClock(l.endMin)+(l.endMin<=l.startMin?' (+1)':'')+' · '+t('net')+' '+hh(l.netMin)+'</span><span class="chev">✎</span></button>'});
+if(!ls.length){if(nw)h+='<button class="lnk" data-act="nwclear" data-m="'+m.id+'">'+t('remove')+'</button>';
+else if(ui.nwFor===m.id)h+='<div style="padding:12px 14px;border-top:1px solid var(--line)"><label style="margin-top:0">'+t('nwReason')+'</label><select id="nw_sel">'+stopOptions('',NW_CODES)+'</select><label>'+t('nwOtherHint')+'</label><input id="nw_tx"><div class="row" style="margin-top:8px"><button class="p sp" data-act="nwsave" data-m="'+m.id+'">'+t('save')+'</button><button data-act="nwcancel">'+t('cancel')+'</button></div></div>';
+else h+='<button class="lnk" data-act="nwopen" data-m="'+m.id+'">'+t('noWorkB')+'</button>'}
+h+='</div>'});
+const nextM=act.find(m=>!S.logs.some(l=>l.siteId===s.id&&l.machineId===m.id&&l.date===iso)&&!T.noWorkFor(S,s.id,m.id,iso));if(nextM&&!T.isDayClosed(S,s.id,iso))h+='<button class="p full big" data-act="openlog" data-m="'+nextM.id+'">+ '+t('logNext')+'</button>';
+if(act.length){const cl=T.isDayClosed(S,s.id,iso);h+='<div class="card">'+(cl?'<div class="row"><b class="sp">'+t('dayClosed')+'</b><button data-act="reopenday">'+t('reopenDay')+'</button></div>':'<button class="full" data-act="closeday">'+t('closeDay')+'</button>'+(ui.closeMsg&&ui.closeMsg.date===iso?'<div class="msg w" style="margin-top:8px">'+t('closeNeed')+' '+esc(ui.closeMsg.text)+'</div>':''))+'</div>'}
+h+='<div class="g3"><button class="sm" data-act="addm">'+t('addMachine')+'</button><button class="sm" data-act="movem">'+t('moveMachine')+'</button><button class="sm" data-act="opensiteinfo">'+t('siteInfo')+'</button></div><div class="g2" style="margin-top:10px"><button data-act="openrepday">'+t('dailyRep')+'</button><button class="p" data-act="openrep">'+t('report')+'</button></div></main>'+navbar();return h}
+function vFuel(){const s=T.siteById(S,ui.siteId);const iso=ui.date;const act=T.activeMachines(S,s.id,iso);
+let h=topbar(t('fuelT'),s.name+' · '+fmtDate(iso),'backsite')+'<main><div class="card"><label style="margin-top:0">'+t('date')+'</label>'+dateBar()+'</div>';
+if(!act.length)h+='<div class="msg w">'+t('noActive')+'</div>';
+act.forEach(m=>{const fs=S.fuel.filter(f=>f.siteId===s.id&&f.machineId===m.id&&f.date===iso);const tot=Math.round(fs.reduce((a,f)=>a+f.litres,0)*100)/100;
+h+='<div class="card"><div class="row"><b class="sp">'+esc(mName(m))+'</b><span class="pill '+(fs.length?'ok':'m')+'">'+tot+' L</span></div>';
+fs.forEach(f=>{h+='<div class="row mut" style="margin-top:6px"><span class="sp">'+f.litres+' L</span><button class="d" data-act="delfuel" data-id="'+f.id+'" style="min-height:36px">✕</button></div>'});
+h+='<div class="row" style="margin-top:10px"><input id="fu_'+m.id+'" inputmode="decimal" placeholder="'+t('litres')+'"><button class="p" data-act="addfuel" data-m="'+m.id+'">'+t('addFuel')+'</button></div><div id="fm_'+m.id+'"></div></div>'});
+return h+'</main>'+navbar()}
+function vSiteInfo(){const s=T.siteById(S,ui.siteId);const v=k=>esc(s[k]||'');
+return topbar(t('siteInfo'),s.name,ui.infoFrom==='db'?'backdb':'backsite')+'<main><div class="card"><label style="margin-top:0">'+t('siteName')+'</label><input id="si_name" value="'+v('name')+'"><label>'+t('siteKind')+'</label><select id="si_kind">'+typeOpts(s.kind)+'</select><label>'+t('location')+'</label><input id="si_loc" value="'+v('location')+'"><label>'+t('ownerName')+'</label><input id="si_on" value="'+v('ownerName')+'"><label>'+t('ownerPhone')+'</label><input id="si_op" inputmode="tel" value="'+v('ownerPhone')+'"><label>'+t('ownerCompany')+'</label><input id="si_oc" value="'+v('ownerCompany')+'"><div id="si_msg"></div><button class="p full" style="margin-top:14px" data-act="savesiteinfo">'+t('save')+'</button></div>'+siteMachines(s)+'</main>'+navbar()}
+function siteMachines(s){const as=S.assigns.filter(a=>a.siteId===s.id&&!a.to);if(!as.length)return '';let h='<h2>'+t('machinesHere')+'</h2>';
+as.forEach(a=>{const m=T.machineById(S,a.machineId);h+='<div class="card"><div class="row"><span class="sp"><b>'+esc(m?mName(m):'?')+'</b><div class="mut">'+fmtDate(a.from)+'</div></span><button class="d" data-act="unassign" data-id="'+a.id+'">'+t('remove')+'</button></div><label>'+t('startDate')+'</label>'+dsel('sd_'+a.id,a.from)+'<button class="full" style="margin-top:8px" data-act="savefrom" data-id="'+a.id+'">'+t('changeDate')+'</button></div>'});return h}
+const IDLE_CODES=['1','10','2','3','4','5','6','8','7'],NW_CODES=['1','10','8','3','4','9','7'];
+function stopOptions(sel,codes){codes=(codes||IDLE_CODES).slice();sel=String(sel||'');if(sel&&codes.indexOf(sel)<0)codes.push(sel);let o='<option value="">'+t('none')+'</option>';codes.forEach(c=>{o+='<option value="'+c+'"'+(sel===c?' selected':'')+'>'+t('s'+c)+'</option>'});return o}
+function parseDur(v){v=String(v==null?'':v).trim();if(v==='')return 0;let m=/^(\d{1,2}):([0-5]\d)$/.exec(v);if(m&&+m[1]<=23)return +m[1]*60+ +m[2];if(/^\d{1,2}$/.test(v)&&+v<=23)return +v*60;return null}
+const MQ=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function isDark(){const m=S.settings.theme||'auto';return m==='dark'||(m==='auto'&&!!(MQ&&MQ.matches))}
+function applyTheme(){document.documentElement.dataset.theme=isDark()?'dark':'light'}
+if(MQ&&MQ.addEventListener)MQ.addEventListener('change',()=>{applyTheme();render()});
+const BUILTIN_TYPES=['factory','mine','construction','other'];
+function allTypes(L){L=L||lang();return BUILTIN_TYPES.map(id=>({id,name:(I[L]['t_'+id]||id)})).concat((S.settings.siteTypes||[]).map(x=>({id:x.id,name:x.name})))}
+function typeName(id){const x=allTypes().find(y=>y.id===id);return x?x.name:(id==='factory'||id==='mine'?t('t_'+id):'')}
+function typeOpts(sel,L){return allTypes(L).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===sel?' selected':'')+'>'+esc(x.name)+'</option>').join('')}
+const clk=()=>S.settings.clock==='24'?'24':'eth';
+const fmtClock=min=>clk()==='eth'?T.fmtEth(min,lang()):T.fmtTime(min);
+function normEth(v){v=String(v||'').trim();if(/^\d{2}$/.test(v)&&+v>12)return v[0]+':'+v[1]+'0';if(/^\d{1,2}$/.test(v))return v+':00';let m=/^(\d)(\d\d)$/.exec(v);if(m)return m[1]+':'+m[2];m=/^(\d{1,2}):(\d)$/.exec(v);if(m)return m[1]+':'+m[2]+'0';return v}
+function parseEthStr(v,half){const m=/^(\d{1,2}):(\d{2})$/.exec(normEth(v));if(!m)return null;return T.fromEth(+m[1],+m[2],half)}
+function ethDigitsOk(d){const n=x=>+x;if(d.length===1)return d>='1';if(d.length===2)return (n(d)>=1&&n(d)<=12)||(d[0]>='1'&&n(d[1])<=5);if(d.length===3)return (d[0]>='1'&&n(d.slice(1))<=59)||(n(d.slice(0,2))>=1&&n(d.slice(0,2))<=12&&n(d[2])<=5);return n(d.slice(0,2))>=1&&n(d.slice(0,2))<=12&&n(d.slice(2))<=59}
+function fmtEthInput(el){const v0=el.value;if(v0.indexOf(':')>=0){let [h,m]=v0.split(':');h=h.replace(/\D/g,'').slice(0,2);m=(m||'').replace(/\D/g,'').slice(0,2);if(h&&(+h>12||+h<1))h=h.slice(0,1);if(h==='0')h='';if(m.length&&+m[0]>5)m=m.slice(1);el.value=h+':'+m;return}
+let d=v0.replace(/\D/g,'').slice(0,4);while(d.length&&!ethDigitsOk(d))d=d.slice(0,-1);el.value=d.length===4?d.slice(0,2)+':'+d.slice(2):d}
+const fmtDur=min=>String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0');
+function halfSeg(w,v){return clk()==='eth'?'<div class="half'+(v?'':' need')+'"><button class="'+(v==='d'?'on':'')+'" data-act="sethalf" data-w="'+w+'" data-v="d">'+t('dayB')+'</button><button class="'+(v==='n'?'on':'')+'" data-act="sethalf" data-w="'+w+'" data-v="n">'+t('nightB')+'</button></div>':''}
+function fuelLines(f){let h='<label>'+t('fuelDay')+'</label>';
+(f.fuels||[]).forEach((x,i)=>{h+='<div class="row" style="margin-top:6px;gap:6px"><input id="f_fl'+i+'" inputmode="decimal" placeholder="0" value="'+esc(x)+'"><button class="d" data-act="delfuelline" data-v="'+i+'" style="min-height:44px">✕</button></div>'});
+return h+'<button class="full ghost" style="margin-top:8px" data-act="addfuelline">'+t('addFuelLine')+'</button><div id="c_lph" class="mut" style="text-align:center;margin-top:6px"></div>'}
+function fuelFromForm(){const f=ui.form;let bad=false,list=[];(f.fuels||[]).forEach(x=>{const v=String(x==null?'':x).trim().replace(',','.');if(v==='')return;if(!/^\d+(\.\d+)?$/.test(v)||parseFloat(v)<=0||parseFloat(v)>10000){bad=true;return}list.push(parseFloat(v))});return {list,bad}}
+function stopLines(f){let h='<label>'+t('stopsT')+' (hh:mm)</label>';
+(f.stops||[]).forEach((x,i)=>{h+='<div class="row" style="margin-top:6px;gap:6px"><select id="f_sc'+i+'" data-stopsel="1" style="flex:2">'+stopOptions(x.code)+'</select><input id="f_sh'+i+'" inputmode="numeric" maxlength="5" placeholder="00:00" style="flex:1;min-width:0" value="'+esc(x.h)+'"><button class="d" data-act="delstop" data-v="'+i+'" style="min-height:44px">✕</button></div>'+(x.code==='7'?'<input id="f_st'+i+'" placeholder="'+esc(t('otherTx'))+'" style="margin-top:6px" value="'+esc(x.tx||'')+'">':'')});
+return h+'<button class="full ghost" style="margin-top:8px" data-act="addstop">'+t('addStop')+'</button>'}
+function vLog(){const f=ui.form;const s=T.siteById(S,f.siteId);const m=T.machineById(S,f.machineId);
+const assigned=T.personFor(S,f.machineId,f.date);
+const people=S.people.filter(p=>(m.kind==='truck'?p.role==='driver':p.role==='operator')&&!(p.left&&p.left<=f.date));
+let po='<option value="">'+t('none')+'</option>'+people.map(p=>'<option value="'+p.id+'"'+(p.id===f.personId?' selected':'')+'>'+esc(p.name)+(p.id===assigned?' ('+t('assignedP')+')':'')+'</option>').join('');
+const ap=T.personById(S,assigned);
+const meter=S.settings.useMeter&&m.meter;
+return topbar(t('logHours'),s.name+' · '+fmtDate(f.date),'cancellog')+'<main><div class="card"><b>'+esc(mName(m))+'</b><div class="mut">'+(m.own==='rental'?t('rental'):t('owned'))+'</div>'+
+(f.useOther||!assigned?'<label>'+(m.kind==='truck'?t('driver'):t('operator'))+'</label><select id="f_person">'+po+'</select>':'<div class="row" style="margin-top:12px"><span class="sp"><span class="mut">'+(m.kind==='truck'?t('driver'):t('operator'))+'</span><br><b>'+esc(ap.name)+'</b></span><button data-act="diffp">'+t('diffPerson')+'</button></div>')+
+'<div class="g2"><div><label>'+t('start')+'</label><input id="f_start" inputmode="numeric" placeholder="'+(clk()==='eth'?'2:00':'0800')+'" maxlength="5" value="'+esc(f.start)+'">'+halfSeg('s',f.startP)+'<div id="c_sc" class="fc"></div></div><div><label>'+t('end')+'</label><input id="f_end" inputmode="numeric" placeholder="'+(clk()==='eth'?'11:00':'1700')+'" maxlength="5" value="'+esc(f.end)+'">'+halfSeg('e',f.endP)+'<div id="c_ec" class="fc"></div></div></div>'+
+(S.settings.useStop?stopLines(f):'<label>'+t('idle')+'</label><input id="f_idle" inputmode="decimal" placeholder="0.0" value="'+esc(f.idle)+'">')+
+'<div class="calc"><div><b id="c_g">0.0</b><span>'+t('gross')+'</span></div><div><b id="c_i">0.0</b><span>'+t('idle').replace(' (h)','')+'</span></div><div><b id="c_n">0.0</b><span>'+t('net')+'</span></div></div><div id="c_nd" class="mut" style="text-align:center"></div>'+
+(S.settings.useFuel?fuelLines(f):'')+
+(meter?'<div class="g2"><div><label>'+t('mStart')+'</label><input id="f_ms" inputmode="decimal" value="'+esc(f.mStart)+'"></div><div><label>'+t('mEnd')+'</label><input id="f_me" inputmode="decimal" value="'+esc(f.mEnd)+'"></div></div>':'')+
+'<label>'+t('notes')+'</label><textarea id="f_notes">'+esc(f.notes)+'</textarea></div><div id="f_msgs"></div>'+
+'<div class="row"><button class="p sp" id="f_save" data-act="savelog">'+t('save')+'</button>'+(f.id?'<button class="d" data-act="dellog">'+t('del')+'</button>':'')+'</div></main>'}
+function readForm(){const f=ui.form;const g=id=>{const x=document.getElementById(id);return x?x.value:null};
+if($('f_person'))f.personId=g('f_person');f.start=g('f_start');f.end=g('f_end');if($('f_idle'))f.idle=g('f_idle');if(S.settings.useFuel&&f.fuels)f.fuels.forEach((x,i)=>{if($('f_fl'+i))f.fuels[i]=g('f_fl'+i)});if(S.settings.useStop&&f.stops)f.stops.forEach((x,i)=>{if($('f_sc'+i)){x.code=g('f_sc'+i);x.h=g('f_sh'+i);x.tx=$('f_st'+i)?g('f_st'+i):(x.tx||'')}});
+if(document.getElementById('f_ms')){f.mStart=g('f_ms');f.mEnd=g('f_me')}
+if(document.getElementById('f_fuel'))f.fuel=g('f_fuel');f.notes=g('f_notes')}
+function entryFromForm(){const f=ui.form;const num=v=>{v=String(v==null?'':v).trim().replace(',','.');return v===''?null:(/^\d+(\.\d+)?$/.test(v)?parseFloat(v):NaN)};
+let idleH=T.parseHours(f.idle),stops;
+if(S.settings.useStop){const ls=(f.stops||[]).filter(x=>x.code||String(x.h||'').trim()||String(x.tx||'').trim());stops=[];let bad=false;ls.forEach(x=>{const mn=parseDur(x.h);if(mn==null)bad=true;stops.push({code:x.code||'',min:mn||0,text:x.code==='7'?(x.tx||'').trim():''})});idleH=bad?null:stops.reduce((t,x)=>t+x.min,0)/60}
+const ms=num(f.mStart),me=num(f.mEnd);
+const asg=T.personFor(S,f.machineId,f.date);
+return {siteId:f.siteId,machineId:f.machineId,personId:f.personId||null,sub:!!(asg&&f.personId&&f.personId!==asg),date:f.date,startMin:clk()==='eth'?parseEthStr(f.start,f.startP):T.parseTime(f.start),endMin:clk()==='eth'?parseEthStr(f.end,f.endP):T.parseTime(f.end),idleMin:idleH==null?null:T.hoursToMin(idleH),
+mStart:isNaN(ms)?null:ms,mEnd:isNaN(me)?null:me,stops,stop:f.stop||'',fuel:num(f.fuel)||null,notes:(f.notes||'').trim()}}
+function liveUpdate(){if(ui.screen!=='log')return;readForm();const e=entryFromForm();const $=id=>document.getElementById(id);
+let g=0;if(e.startMin!=null&&e.endMin!=null&&e.startMin!==e.endMin)g=T.grossMin(e.startMin,e.endMin);
+const idle=e.idleMin||0;$('c_g').textContent=fmtDur(g);$('c_i').textContent=fmtDur(idle);$('c_n').textContent=fmtDur(Math.max(0,g-idle));
+$('c_nd').textContent=(e.startMin!=null&&e.endMin!=null&&e.endMin<=e.startMin&&e.startMin!==e.endMin)?'+1 · '+t('nextDay'):'';
+const v=T.validate(S,e,ui.form.id);let h='';
+const tc=ui.form.touched||{};let sErr='',eErr='';
+v.blocks.forEach(b=>{if(b.code==='badStart'||b.code==='badEnd'){const m=t(clk()==='eth'?b.code+'E':b.code);if(b.code==='badStart'&&tc.s)sErr=m;if(b.code==='badEnd'&&tc.e)eErr=m;return}let x=t(b.code);if(b.code==='overlap'){const st=T.siteById(S,b.siteId);x+=': '+(st?st.name+' · ':'')+fmtDate(b.date)+' '+fmtClock(b.startMin)+'–'+fmtClock(b.endMin)}if(b.code==='personOverlap'){const mm=T.machineById(S,b.machineId);x+=': '+(mm?mm.code+' · ':'')+fmtDate(b.date)+' '+fmtClock(b.startMin)+'–'+fmtClock(b.endMin)}if(b.code==='idleTooBig')x+=' ('+fmtDur(b.idle)+' > '+fmtDur(b.gross)+')';h+='<div class="msg e">⛔ '+esc(x)+'</div>'});
+v.warns.forEach(w=>{let x=t(w.code);if(w.code==='meterDiff')x+=' ('+w.meter.toFixed(1)+' / '+hh(w.gross)+')';if(w.code==='longShift')x+=' ('+hh(w.gross)+')';h+='<div class="msg w">⚠ '+esc(x)+'</div>'});
+const fu=fuelFromForm();if(S.settings.useFuel&&fu.bad)h+='<div class="msg e">⛔ '+esc(t('badLitres'))+'</div>';
+if(S.settings.useFuel&&$('c_lph')){const tot=fu.list.reduce((a,b)=>a+b,0);const net=Math.max(0,g-idle)/60;let tx='';if(tot>0&&net>0){const lph=tot/net;tx=(Math.round(tot*100)/100)+' L · '+lph.toFixed(1)+' '+t('lph');const fr=T.fuelRate(S,e.machineId,e.date);if(fr.n>=3&&Math.abs(lph-fr.lph)/fr.lph>0.3)h+='<div class="msg w">⚠ '+esc(t('fuelRateWarn')+' ('+fr.lph.toFixed(1)+' '+t('lph')+')')+'</div>'}else if(tot>0)tx=(Math.round(tot*100)/100)+' L';$('c_lph').textContent=tx}
+{const cv=(m)=>m==null||clk()!=='eth'?'':'= '+T.fmtTime(m)+' · '+T.fmtEth(m,lang()).split(' ').slice(1).join(' ');
+const put=(id,err,m)=>{const el=$(id);if(!el)return;el.className=err?'fe':'fc';el.textContent=err||cv(m)};put('c_sc',sErr,e.startMin);put('c_ec',eErr,e.endMin)}
+$('f_msgs').innerHTML=h;$('f_save').disabled=v.blocks.length>0||(S.settings.useFuel&&fu.bad);return v}
+function vAddM(){const iso=ui.date;const s=T.siteById(S,ui.siteId);
+const avail=S.machines.filter(m=>!m.retired&&!T.isAssigned(S,m.id,s.id,iso));
+let h=topbar(t('addMachine'),s.name+' · '+fmtDate(iso),'backsite')+'<main><div class="card"><label style="margin-top:0">'+t('startDate')+'</label>'+dsel('am_from',ui.amFrom||yearStartIso())+'</div><div class="seg"><button class="'+(ui.tabAdd==='existing'?'on':'')+'" data-act="tabadd" data-v="existing">'+t('existing')+'</button><button class="'+(ui.tabAdd==='new'?'on':'')+'" data-act="tabadd" data-v="new">'+t('create')+'</button></div><div style="height:10px"></div>';
+if(ui.tabAdd==='existing'){if(!avail.length)h+='<div class="msg w">'+t('none')+'</div>';avail.forEach(m=>{const cur=S.assigns.find(a=>a.machineId===m.id&&a.siteId!==s.id&&(!a.to||a.to>=iso));const cst=cur&&T.siteById(S,cur.siteId);h+='<button class="item" data-act="assign" data-m="'+m.id+'"><span class="sp"><b>'+esc(mName(m))+'</b><span class="mut">'+esc(personLabel(m))+(cst?' · '+t('atSite')+' '+esc(cst.name):'')+'</span></span><span class="pill ok">+</span></button>'})}
+else h+=machineForm(ui.addItem||{},'savenewmachine');
+return h+'</main>'+navbar()}
+function vMove(){const iso=ui.date;const s=T.siteById(S,ui.siteId);const act=T.activeMachines(S,s.id,iso);const others=S.sites.filter(x=>x.id!==s.id);
+let h=topbar(t('moveMachine'),s.name,'backsite')+'<main>';
+if(!act.length||!others.length){h+='<div class="msg w">'+(others.length?t('noActive'):t('noOther'))+'</div></main>'+navbar();return h}
+h+='<div class="card"><label>'+t('machine')+'</label><select id="mv_m">'+act.map(m=>'<option value="'+m.id+'">'+esc(mName(m))+'</option>').join('')+'</select><label>'+t('moveTo')+'</label><select id="mv_s">'+others.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')+'</select><label>'+t('moveDate')+'</label>'+dateBar()+'<button class="p full" style="margin-top:14px" data-act="domove">'+t('moveMachine')+'</button></div></main>'+navbar();return h}
+function machineForm(m,act){const v=k=>esc(m[k]||'');
+const tr=m.kind==='truck';return '<div class="card"><label style="margin-top:0">'+t('vehKind')+'</label><input type="hidden" id="mf_truck" value="'+(tr?'1':'')+'"><div class="g2"><button class="'+(tr?'':'p')+'" data-act="mfkind" data-v="other">'+t('vehMachine')+'</button><button class="'+(tr?'p':'')+'" data-act="mfkind" data-v="truck">'+t('vehTruck')+'</button></div><div class="mut" style="margin-top:6px">'+t('vehHint')+'</div><label>'+t('code')+'</label><input id="mf_code" value="'+v('code')+'"><label>'+t('type')+'</label><input id="mf_type" value="'+v('type')+'"><label>'+t('model')+'</label><input id="mf_model" value="'+v('model')+'"><label>'+t('plate')+'</label><input id="mf_plate" value="'+v('plate')+'" autocapitalize="characters"><label>'+t('serial')+'</label><input id="mf_serial" value="'+v('serial')+'" autocapitalize="characters"><label>'+t('chassis')+'</label><input id="mf_chassis" value="'+v('chassis')+'" autocapitalize="characters">'+
+'<label>'+t('own')+'</label><select id="mf_own"><option value="owned"'+(m.own!=='rental'?' selected':'')+'>'+t('owned')+'</option><option value="rental"'+(m.own==='rental'?' selected':'')+'>'+t('rental')+'</option></select>'+
+(m.id?'':'<label>'+t('person')+'</label><select id="mf_person"><option value="">'+t('none')+'</option>'+S.people.filter(p=>!p.left&&(m.kind==='truck'?p.role==='driver':p.role==='operator')).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select>')+
+'<label class="row"><input type="checkbox" id="mf_meter" style="width:22px"'+(m.meter?' checked':'')+'> '+t('hasMeter')+'</label>'+
+(m.id?'<label class="row"><input type="checkbox" id="mf_ret" style="width:22px"'+(m.retired?' checked':'')+'> '+t('retired')+'</label>':'')+
+'<div id="mf_msg"></div><button class="p full" style="margin-top:12px" data-act="'+act+'" data-id="'+(m.id||'')+'">'+t('save')+'</button></div>'}
+function readMachine(){const g=id=>document.getElementById(id);const code=g('mf_code').value.trim();if(!code)return null;
+return {code,type:g('mf_type').value.trim(),model:g('mf_model').value.trim(),plate:g('mf_plate').value.trim(),serial:g('mf_serial').value.trim(),chassis:g('mf_chassis').value.trim(),own:g('mf_own').value,kind:g('mf_truck').value==='1'?'truck':'other',personId:g('mf_person')?g('mf_person').value||null:null,meter:g('mf_meter').checked,retired:g('mf_ret')?g('mf_ret').checked:false}}
+function vDb(){let h=topbar(t('db'))+'<main><div class="seg s4"><button class="'+(ui.tab==='machines'?'on':'')+'" data-act="tab" data-v="machines">'+t('machines')+'</button><button class="'+(ui.tab==='people'?'on':'')+'" data-act="tab" data-v="people">'+t('people')+'</button><button class="'+(ui.tab==='sites'?'on':'')+'" data-act="tab" data-v="sites">'+t('sitesTab')+'</button><button class="'+(ui.tab==='assign'?'on':'')+'" data-act="tab" data-v="assign">'+t('assign')+'</button></div><div style="height:10px"></div>';
+const e=ui.dbEdit;
+if(ui.tab==='machines'){if(e&&e.kind==='machine'){h+=machineForm(e.item,'savemachine');
+if(e.item.id){const as=S.assigns.filter(a=>a.machineId===e.item.id).sort((x,y)=>y.from<x.from?-1:1);h+='<h2>'+t('siteHist')+'</h2>';
+if(!as.length)h+='<div class="msg">'+t('siteHistNone')+'</div>';
+as.forEach(a=>{const st=T.siteById(S,a.siteId);h+='<div class="card"><div class="row"><span class="sp"><b>'+esc(st?st.name:'?')+'</b><div class="mut">'+fmtDate(a.from)+' → '+(a.to?fmtDate(a.to):t('presentD'))+'</div></span>'+(a.to?'':'<span class="pill ok">'+t('assigned')+'</span>')+'</div></div>'})}
+h+='<button class="full" style="margin-top:6px" data-act="dbcancel">'+t('cancel')+'</button>'}
+else{S.machines.forEach((m,i)=>{h+='<button class="item" data-act="editmachine" data-id="'+m.id+'"><span class="num">'+(i+1)+'.</span><span class="sp"><b>'+esc(mName(m))+'</b><span class="mut">'+esc(personLabel(m))+' · '+(m.own==='rental'?t('rental'):t('owned'))+(m.retired?' · '+t('retired'):'')+'</span>'+(m.plate||m.serial||m.chassis?'<span class="mut" style="font-size:13px">'+[m.plate?t('plate')+': '+esc(m.plate):'',m.serial?'S/N: '+esc(m.serial):'',m.chassis?t('chassis')+': '+esc(m.chassis):''].filter(Boolean).join(' · ')+'</span>':'')+'</span><span class="chev">✎</span></button>'});
+h+='<button class="p full" data-act="newmachine">'+t('add')+' '+t('machine')+'</button>'}}
+else if(ui.tab==='people'){if(e&&e.kind==='person'){const p=e.item;h+='<div class="card"><label>'+t('pName')+'</label><input id="pf_name" value="'+esc(p.name||'')+'"><label>'+t('pRole')+'</label><select id="pf_role"><option value="operator"'+(p.role!=='driver'?' selected':'')+'>'+t('operator')+'</option><option value="driver"'+(p.role==='driver'?' selected':'')+'>'+t('driver')+'</option></select><div id="pf_msg"></div><div class="row" style="margin-top:12px"><button class="p sp" data-act="saveperson" data-id="'+(p.id||'')+'">'+t('save')+'</button><button data-act="dbcancel">'+t('cancel')+'</button></div></div>'}
+else{['driver','operator'].forEach(r=>{h+='<h2>'+t(r)+'</h2>';S.people.filter(p=>p.role===r).forEach((p,i)=>{h+='<button class="item" data-act="editperson" data-id="'+p.id+'"><span class="num">'+(i+1)+'.</span><span class="sp"><b>'+esc(p.name)+'</b>'+(p.left?'<span class="mut"> · '+t('leftTag')+' '+fmtDate(p.left)+'</span>':'')+'</span><span class="chev">✎</span></button>'})});h+='<button class="p full" data-act="newperson">'+t('add')+'</button>'}}
+else if(ui.tab==='sites'){S.sites.forEach((x,i)=>{const n=T.activeMachines(S,x.id,T.todayIso()).length;h+='<button class="item" data-act="editsite" data-id="'+x.id+'"><span class="num">'+(i+1)+'.</span><span class="sp"><b>'+esc(x.name)+'</b><span class="mut">'+esc(typeName(x.kind))+(x.location?' · '+esc(x.location):'')+' · '+n+' '+t('activeM')+'</span></span><span class="chev">✎</span></button>'});
+h+='<div class="card"><label style="margin-top:0">'+t('siteName')+'</label><input id="ns_name"><label>'+t('siteKind')+'</label><select id="ns_kind">'+typeOpts(ui.nsKind||'factory')+'</select><button class="p full" style="margin-top:10px" data-act="addsite">'+t('newSite')+'</button></div>'}
+else if(ui.tab==='assign')h+=vAssign();
+return h+'</main>'+navbar()}
+function vAssign(){const today=T.todayIso();let h='';
+if(!ui.asM){S.machines.filter(m=>!m.retired).forEach((m,i)=>{const id=T.personFor(S,m.id,today);const p=T.personById(S,id);const a=S.pa.find(x=>x.machineId===m.id&&x.personId===id&&x.from<=today&&(!x.to||x.to>=today));
+h+='<button class="item" data-act="asopen" data-id="'+m.id+'"><span class="num">'+(i+1)+'.</span><span class="sp"><b>'+esc(mName(m))+'</b><span class="mut">'+(p?esc(p.name)+(a.from>'2001-01-01'?' · '+t('since')+' '+fmtDate(a.from):''):t('noPerson'))+'</span></span><span class="pill '+(p?'ok':'w')+'">'+(p?'✓':'!')+'</span><span class="chev">›</span></button>'});return h}
+const m=T.machineById(S,ui.asM);const cur=T.personFor(S,m.id,today);const cp=T.personById(S,cur);
+h+='<button data-act="asback" style="margin-bottom:10px">‹ '+t('back')+'</button><div class="card"><b>'+esc(mName(m))+'</b><div class="mut">'+(cp?esc(cp.name):t('noPerson'))+'</div></div>';
+const acts=[['assign',t('assignPerson')]].concat(cp?[['move',t('movedTo')],['temp',t('tempOn')],['leave',t('leftCo')]]:[]);
+h+=acts.map(a=>'<button class="item" style="min-height:48px;'+(ui.asAct===a[0]?'border-color:var(--g);':'')+'" data-act="asact" data-v="'+a[0]+'"><span class="sp"><b>'+a[1]+'</b></span><span class="chev">›</span></button>').join('');
+const others=S.machines.filter(x=>x.id!==m.id&&!x.retired);const mopt=others.map(x=>'<option value="'+x.id+'">'+esc(mName(x))+'</option>').join('');
+const popt=S.people.filter(p=>!p.left&&(m.kind==='truck'?p.role==='driver':p.role==='operator')).map(p=>{const b=T.personBusy(S,p.id,today,null,m.id)[0];const bm=b&&T.machineById(S,b.machineId);return '<option value="'+p.id+'">'+esc(p.name)+(bm?' · '+esc(bm.code):'')+'</option>'}).join('');
+if(ui.asAct){h+='<div class="card">';
+if(ui.asAct==='assign')h+='<label style="margin-top:0">'+t('pickPerson')+'</label><select id="as_p"><option value="">'+t('none')+'</option>'+popt+'</select><label>'+t('fromD')+'</label>'+dsel('as_from',today);
+if(ui.asAct==='move'||ui.asAct==='temp')h+='<label style="margin-top:0">'+t('toMachine')+'</label><select id="as_m">'+mopt+'</select><label>'+t('fromD')+'</label>'+dsel('as_from',today);
+if(ui.asAct==='temp')h+='<label>'+t('toD')+'</label>'+dsel('as_to',T.addDays(today,6));
+if(ui.asAct==='leave')h+='<label style="margin-top:0">'+t('fromD')+'</label>'+dsel('as_from',today);
+h+='<div id="as_msg"></div><button class="p full" style="margin-top:12px" data-act="asapply">'+t('apply')+'</button></div>'}
+h+='<h2>'+t('history')+'</h2>';
+S.pa.filter(x=>x.machineId===m.id).sort((a,b)=>b.from.localeCompare(a.from)).forEach(a=>{const p=T.personById(S,a.personId);h+='<div class="card mut"><b>'+esc(p?p.name:'?')+'</b> · '+(a.from<'2001-01-01'?'…':fmtDate(a.from))+' → '+(a.to?fmtDate(a.to):'…')+'</div>'});
+return h}
+function vSettings(){const st=S.settings;
+let h=topbar(t('settings'),S.settings.company)+'<main><div class="card"><label style="margin-top:0">'+t('company')+'</label><input id="st_company" value="'+esc(st.company)+'"><label>'+t('lang')+'</label><div class="seg"><button data-act="uilang" data-v="am" class="'+(st.lang==='am'?'on':'')+'">አማርኛ</button><button data-act="uilang" data-v="en" class="'+(st.lang==='en'?'on':'')+'">English</button></div>'+
+'<label>'+t('yourName')+'</label><input id="st_by" value="'+esc(S.by||'')+'"></div>'+
+'<h2>'+t('thr')+'</h2><div class="card"><label style="margin-top:0">'+t('maxG')+'</label><input id="st_max" inputmode="decimal" value="'+st.maxGross+'"><label>'+t('meterTol')+'</label><input id="st_tol" inputmode="decimal" value="'+st.meterTol+'"><label>'+t('weekSet')+'</label><select id="st_week"><option value="mon"'+(st.weekStart!=='sun'?' selected':'')+'>'+t('wkMon')+'</option><option value="sun"'+(st.weekStart==='sun'?' selected':'')+'>'+t('wkSun')+'</option></select><label>'+t('theme')+'</label><select id="st_theme"><option value="auto"'+((st.theme||'auto')==='auto'?' selected':'')+'>'+t('themeAuto')+'</option><option value="light"'+(st.theme==='light'?' selected':'')+'>'+t('themeLight')+'</option><option value="dark"'+(st.theme==='dark'?' selected':'')+'>'+t('themeDark')+'</option></select><label>'+t('clockSet')+'</label><select id="st_clock"><option value="eth"'+(clk()==='eth'?' selected':'')+'>'+t('clockEth')+'</option><option value="24"'+(clk()==='24'?' selected':'')+'>'+t('clock24')+'</option></select><label>'+t('schedH')+'</label><input id="st_sched" inputmode="decimal" value="'+(st.schedH||10)+'"></div>'+
+'<h2>'+t('siteTypes')+'</h2><div class="card"><div class="mut" style="margin-bottom:6px">'+t('typeBuiltin')+': '+BUILTIN_TYPES.map(id=>esc(t('t_'+id))).join(' · ')+'</div>'+(S.settings.siteTypes||[]).map(x=>'<div class="row" style="margin-top:6px"><span class="sp">'+esc(x.name)+'</span><button class="d" data-act="deltype" data-id="'+x.id+'" style="min-height:40px">✕</button></div>').join('')+'<div class="row" style="margin-top:10px"><input id="st_newtype" placeholder="'+esc(t('newType'))+'"><button class="p" data-act="addtype">'+t('addType')+'</button></div></div>'+
+'<h2>'+t('storage')+'</h2><div class="card"><div class="'+(ui.persisted==='ok'?'msg o':'msg w')+'" style="margin:0">'+t(ui.persisted==='ok'?'stOk':ui.persisted==='no'?'stNo':'stNa'.replace('stNa','stNA'))+'</div></div>'+
+'<h2>'+t('opt')+'</h2><div class="card"><label class="row" style="margin-top:0"><input type="checkbox" id="st_meter"'+(st.useMeter?' checked':'')+'> '+t('useMeter')+'</label><label class="row"><input type="checkbox" id="st_stop"'+(st.useStop?' checked':'')+'> '+t('useStop')+'</label><label class="row"><input type="checkbox" id="st_fuel"'+(st.useFuel?' checked':'')+'> '+t('useFuel')+'</label></div>'+
+'<button class="p full" data-act="savesettings">'+t('save')+'</button>'+
+'<h2>'+t('backup')+'</h2><div class="card"><button class="p full" data-act="sharejson">'+t('shareB')+'</button><div class="mut" style="margin:6px 0">'+(S.lastBackup?new Date(S.lastBackup).toISOString().slice(0,16).replace('T',' '):'—')+'</div><button class="full" data-act="exportjson">'+t('exportB')+'</button><label class="fbtn" style="margin-top:14px">'+t('pickBackup')+'<input type="file" id="st_file" accept=".json,application/json,text/plain" data-act="pickbackup" hidden></label><div id="st_msg"></div><details style="margin-top:12px"><summary class="mut">'+t('pasteInstead')+'</summary><textarea id="st_import"></textarea><button class="full" style="margin-top:8px" data-act="importjson">'+t('importB')+'</button></details></div>'+
+'<h2>'+t('autoCopies')+'</h2>'+copies().map((c,i)=>'<div class="card row"><span class="sp">'+esc(c.d)+'<div class="mut">'+c.n+' '+t('entries')+'</div></span><button data-act="restorecopy" data-id="'+i+'">'+t('restoreCopy')+'</button></div>').join('')+
+'<h2>'+t('wipeT')+'</h2><div class="card"><button class="d full" data-act="wipelogs">'+t('wipeLogs')+'</button><button class="d full" style="margin-top:8px" data-act="wipeall">'+t('wipeAll')+'</button></div>'+
+'<h2>'+t('hist')+'</h2><button class="full" data-act="togglehist">'+t('hist')+' ('+S.history.length+')</button>';
+if(ui.showHist){S.history.slice(-40).reverse().forEach(x=>{const o=x.after||x.before||{};if(x.action==='fuelAdd'||x.action==='fuelDel'){const fm=T.machineById(S,o.machineId);h+='<div class="card mut"><b>'+t('fuelT')+' '+(x.action==='fuelAdd'?'+':'−')+o.litres+' L</b> · '+esc(x.by||'')+' · '+esc(x.ts.slice(0,16).replace('T',' '))+'<br>'+esc(fm?fm.code:'')+' '+esc(o.date?fmtDate(o.date):'')+'</div>';return}if(x.action==='noWork'||x.action==='monthClose'||x.action==='monthReopen'){const mm=T.machineById(S,o.machineId);h+='<div class="card mut"><b>'+t(x.action==='noWork'?'hNoWork':x.action==='monthClose'?'hMClose':'hMReopen')+'</b> · '+esc(x.by||'')+' · '+esc(x.ts.slice(0,16).replace('T',' '))+'<br>'+esc(mm?mm.code+' ':'')+esc(o.date?fmtDate(o.date)+' ':'')+(o.y?o.m+'/'+o.y+' ':'')+esc(o.reason||'')+'</div>';return}const m=T.machineById(S,o.machineId);h+='<div class="card mut"><b>'+t(x.action==='add'?'hAdd':x.action==='edit'?'hEdit':'hDelete')+'</b> · '+esc(x.by||'')+' · '+esc(x.ts.slice(0,16).replace('T',' '))+'<br>'+esc(m?m.code:'')+' '+esc(o.date?fmtDate(o.date):'')+' '+esc(o.start||'')+'–'+esc(o.end||'')+' · '+t('net')+' '+(o.net!=null?hh(o.net):'')+'</div>'})}
+if(ui.box)h+=boxHtml();
+return h+'</main>'+navbar()}
+function boxHtml(){return '<div class="card"><div class="msg w">'+t('dlFail')+'</div><pre class="box" id="box_txt">'+esc(ui.box)+'</pre><button class="full" data-act="copybox">'+t('copy')+'</button></div>'}
+function repToggle(){const m=ui.repMode||'month';const b=(k,l)=>'<button class="'+(m===k?'on':'')+'" data-act="repmode" data-v="'+k+'">'+t(l)+'</button>';return '<div class="seg s4 noprint" style="margin-bottom:10px">'+b('day','modeDay')+b('week','modeWeek')+b('month','modeMonth')+b('range','modeRange')+'</div>'}
+function wkStart(iso){const d=new Date(iso+'T00:00:00Z').getUTCDay();const back=S.settings.weekStart==='sun'?d:(d+6)%7;return T.addDays(iso,-back)}
+function repEqIds(){const ids=[];S.assigns.filter(a=>a.siteId===ui.siteId).forEach(a=>{if(!ids.includes(a.machineId)&&T.machineById(S,a.machineId))ids.push(a.machineId)});return ids}
+function capRep(){try{if(ui.screen!=='report'||ui.repShown)return;const m=ui.repMode||'month';if(m==='day'&&$('rp_y'))ui.date=rdsel('rp');else if(m==='week'&&$('rp_y'))ui.wkDate=rdsel('rp');else if(m==='month'&&$('r_y'))ui.rep={y:+$('r_y').value,m:+$('r_m').value};else if(m==='range'&&$('rf_y')){ui.rFrom=rdsel('rf');ui.rTo=rdsel('rt')}}catch(e){}}
+function repPeriod(){const m=ui.repMode||'month';if(m==='day')return[ui.date,ui.date];if(m==='week'){const a=wkStart(ui.wkDate||T.todayIso());return[a,T.addDays(a,6)]}if(m==='month')return T.monthRange(ui.rep.y,ui.rep.m);return[ui.rFrom,ui.rTo]}
+function quickBtns(){const m=ui.repMode;const b=(k,l)=>'<button class="sm" data-act="rquick" data-v="'+k+'">'+t(l)+'</button>';return '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px">'+b('tw','qTW')+b('lw','qLW')+(m==='range'?b('7','q7')+b('30','q30')+b('tm','qTM'):'')+'</div>'}
+function vRepChoose(){const s=T.siteById(S,ui.siteId);const m=ui.repMode||'month';const td=T.todayIso();const cur=T.isoToEth(td);let c='';
+if(m==='day')c='<label>'+t('date')+'</label>'+dsel('rp',ui.date||td);
+else if(m==='week')c='<label>'+t('weekOf')+'</label>'+dsel('rp',ui.wkDate||td)+quickBtns();
+else if(m==='month'){const r=ui.rep||{y:cur.y,m:cur.m};let om='',oy='';for(let k=1;k<=13;k++){if(r.y===cur.y&&k>cur.m)break;om+='<option value="'+k+'"'+(k===r.m?' selected':'')+'>'+EM[lang()][k-1]+'</option>'}for(let y=cur.y;y>=cur.y-25;y--)oy+='<option value="'+y+'"'+(y===r.y?' selected':'')+'>'+y+'</option>';c='<div class="g2" style="margin-top:12px"><select id="r_m">'+om+'</select><select id="r_y">'+oy+'</select></div>'}
+else c='<label>'+t('fromD')+'</label>'+dsel('rf',ui.rFrom||T.addDays(td,-6))+'<label>'+t('toD')+'</label>'+dsel('rt',ui.rTo||td)+quickBtns();
+return topbar(t('reportsTab'),s.name,ui.fromTab?'':'backsite')+'<main>'+repToggle()+'<div class="card">'+siteSel()+c+eqPicker(repEqIds())+'</div><button class="p full big" data-act="showrep">'+t('showRep')+'</button>'+(ui.box?'<div class="noprint">'+boxHtml()+'</div>':'')+'</main>'+navbar()}
+function ethC(min){const x=T.fmtEth(min,lang());const i=x.indexOf(' ');return i<0?x:x.slice(0,i)+' <span style="font-size:9.5px;color:var(--mut)">'+x.slice(i+1)+'</span>'}
+function stopTxt(l){const list=Array.isArray(l.stops)?l.stops:(l.idleMin>0?[{code:l.stop||'',min:l.idleMin}]:[]);return list.map(z=>(z.code?(z.code==='7'&&z.text?z.text:t('s'+z.code)):t('noReason'))+' '+hh(z.min)).join(' · ')}
+function reasonLines(l){const list=Array.isArray(l.stops)?l.stops:(l.idleMin>0?[{code:l.stop||'',min:l.idleMin}]:[]);return list.map(z=>esc((z.code?(z.code==='7'&&z.text?z.text:t('s'+z.code)):t('noReason'))+' '+hh(z.min))).join('<br>')}
+function siteSel(){if(S.sites.length<2)return '';return '<label style="margin-top:0">'+t('site')+'</label><select id="r_site" data-act="repsite" style="margin-bottom:10px">'+S.sites.map(x=>'<option value="'+x.id+'"'+(x.id===ui.siteId?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'}
+function eqSel(allIds){return ui.repSel?ui.repSel.filter(x=>allIds.includes(x)):null}
+function eqPicker(allIds){const sel=eqSel(allIds);const cnt=sel?sel.length:allIds.length;const lab=!sel?t('allEq'):(sel.length===1?esc(T.machineById(S,sel[0]).code):sel.length+' / '+allIds.length);
+let h='<div style="margin-top:10px"><button class="full" data-act="eqopen">'+t('eqL')+': '+lab+' '+(ui.eqOpen?'▴':'▾')+'</button>';
+if(ui.eqOpen){h+='<div class="g2" style="margin:8px 0"><button data-act="eqall">'+t('allEq')+'</button><button data-act="eqnone">'+t('noneEq')+'</button></div>';
+allIds.forEach(id=>{const m=T.machineById(S,id);h+='<label class="row" style="margin:6px 0"><input type="checkbox" data-act="eqtog" data-id="'+id+'" style="width:22px"'+((!sel||sel.includes(id))?' checked':'')+'> '+esc(m.code)+(m.type?' · '+esc(m.type):'')+'</label>'})}
+return h+'</div>'}
+function gdate(i){return i.slice(8)+'/'+i.slice(5,7)+'/'+i.slice(0,4)}
+function repHead(s,title,period,gnote){const L=(k,v)=>v?'<div><span>'+t(k)+':</span> <b>'+esc(v)+'</b></div>':'';
+const cl=[s.ownerName,s.ownerCompany,s.ownerPhone].filter(Boolean).join(' · ');
+return '<div style="font-size:18px;font-weight:700">'+esc(S.settings.company)+'</div><div style="font-size:15px;font-weight:700;margin:2px 0">'+title+'</div>'+
+'<div class="rhead">'+L('site',s.name)+'<div><span>'+t('period')+':</span> <b>'+period+'</b></div>'+L('siteKind',typeName(s.kind))+'<div><span>'+t('gen')+':</span> <b>'+fmtDate(T.todayIso())+'</b></div>'+L('location',s.location)+L('prepBy',S.by)+L('client',cl)+(gnote?'<div style="grid-column:1/3"><span>'+gnote+'</span></div>':'')+'</div>'}
+function repSum(items){return '<div class="rsum">'+items.map(x=>'<div><b>'+x[1]+'</b>'+x[0]+'</div>').join('')+'</div>'}
+function mInfo(m){return [m.type,m.model].filter(Boolean).join(' ')+(m.plate?' · '+t('plate')+': '+esc(m.plate):'')+(m.serial?' · S/N: '+esc(m.serial):'')+(m.chassis?' · '+t('chassis')+': '+esc(m.chassis):'')+' · '+(m.own==='rental'?t('rental'):t('owned'))}
+function sigBlock(){return '<div class="sig3"><div>'+t('sigKeeper')+'<span>'+esc(S.by||'')+'</span></div><div>'+t('sigSup')+'<span>&nbsp;</span></div><div>'+t('sigClient')+'<span>&nbsp;</span></div></div>'}
+function vDayReport(){const s=T.siteById(S,ui.siteId);const iso=ui.date;const allDr=T.dayReport(S,s.id,iso);const dIds=allDr.rows.map(x=>x.machineId);const dSel=eqSel(dIds);const dr=dSel?T.dayReport(S,s.id,iso,dSel):allDr;
+let h=topbar(t('dailyRep'),s.name,'repback')+'<main>';
+h+='<div class="sheet">'+repHead(s,t('dailyRep'),fmtDate(iso)+' ('+gdate(iso)+')')+repSum([[t('gr'),hh(dr.total.gross)],[t('idle').replace(' (h)',''),hh(dr.total.idle)],[t('nt'),hh(dr.total.net)],[t('fuelL')+' (L)',dr.total.fuel||0]]);
+if(!dr.rows.length)h+='<div class="msg w">'+t('noRowsDay')+'</div>';
+else{h+='<table class="rep w7"><thead><tr><th>'+t('machine')+'</th><th>'+t('hS')+' / '+t('hE')+'</th><th class="n">'+t('gr')+'</th><th class="n">'+t('idle').replace(' (h)','')+'</th><th>'+t('reasonL')+'</th><th class="n">'+t('nt')+'</th><th class="n">'+t('fuelL')+' (L)</th></tr></thead><tbody>';
+dr.rows.forEach(x=>{const m=T.machineById(S,x.machineId);
+if(!x.logs.length){h+='<tr><td><b>'+esc(m.code)+'</b></td><td colspan="5" class="mut">'+(x.nowork?t('notWorking')+' · '+esc(x.nowork.code==='7'&&x.nowork.text?x.nowork.text:t('s'+x.nowork.code)):t('missing'))+'</td><td class="n">'+(x.fuel||'')+'</td></tr>';return}
+x.logs.forEach((l,k)=>{const p=T.personById(S,l.personId);h+='<tr><td><b>'+esc(m.code)+'</b><div class="mut">'+esc(p?p.name:'')+(l.sub?'*':'')+'</div></td><td>'+ethC(l.startMin)+'<br>'+ethC(l.endMin)+(l.endMin<=l.startMin?' +1':'')+'</td><td class="n">'+hh(l.grossMin)+'</td><td class="n">'+hh(l.idleMin)+'</td><td class="why">'+reasonLines(l)+'</td><td class="n">'+hh(l.netMin)+'</td><td class="n">'+(k===0&&x.fuel?x.fuel:'')+'</td></tr>'});
+const det=[];if(x.lph)det.push(x.lph.toFixed(1)+' '+t('lph'));if(x.notes.length)det.push(t('noteL')+': '+x.notes.join('; '));
+if(det.length)h+='<tr><td></td><td colspan="6" class="mut">'+det.map(esc).join('<br>')+'</td></tr>'});
+h+='<tr class="tot"><td colspan="2">'+t('dayTot')+'</td><td class="n">'+hh(dr.total.gross)+'</td><td class="n">'+hh(dr.total.idle)+'</td><td></td><td class="n">'+hh(dr.total.net)+'</td><td class="n">'+(dr.total.fuel||'')+'</td></tr></tbody></table>'}
+if(dr.rows.some(x=>x.logs.length))h+='<div class="mut" style="margin-top:6px">'+t('ethNote')+'</div>';
+if(dr.rows.some(x=>x.logs.some(l=>l.sub)))h+='<div class="mut" style="margin-top:6px">'+t('subNote')+'</div>';
+h+=sigBlock()+'</div><div class="row noprint" style="margin-top:12px"><button class="p sp" data-act="print">'+t('printB')+'</button><button class="sp" data-act="csv">'+t('csvB')+'</button></div><div class="mut noprint" style="margin-top:6px">'+t('printNote')+'</div>';
+if(ui.box)h+='<div class="noprint">'+boxHtml()+'</div>';
+return h+'</main>'+navbar()}
+function repSheet(s,rep,title,period,mini){let h='<div class="sheet">'+repHead(s,title,period)+repSum([[t('gr'),hh(rep.total.gross)],[t('idle').replace(' (h)',''),hh(rep.total.idle)],[t('nt'),hh(rep.total.net)],[t('fuelL')+' (L)',rep.total.fuel||0]]);
+if(!rep.groups.length)h+='<div class="msg w">'+t('noRows')+'</div>';
+else{rep.groups.forEach((g,gi)=>{const m=T.machineById(S,g.machineId);
+h+='<div class="eqpage'+(gi?' brk':'')+'">'+(gi?'<div class="minihead">'+esc(S.settings.company)+' · '+esc(title)+' · '+mini+'</div>':'')+'<table class="rep w7"><thead><tr><th>'+t('oDate')+'</th><th>'+t('hS')+' / '+t('hE')+'</th><th class="n">'+t('gr')+'</th><th class="n">'+t('idle').replace(' (h)','')+'</th><th>'+t('reasonL')+'</th><th class="n">'+t('nt')+'</th><th class="n">'+t('fuelL')+' (L)</th></tr></thead><tbody>';
+h+='<tr class="grp"><td colspan="7">'+esc(m.code)+'<div class="mut" style="font-weight:400">'+mInfo(m)+'</div></td></tr>';
+g.rows.forEach(l=>{const e=T.isoToEth(l.date);const p=T.personById(S,l.personId);
+h+='<tr><td><b>'+e.d+'/'+e.m+'/'+String(e.y).slice(-2)+'</b><div class="mut">'+esc(p?p.name:'')+(l.sub?'*':'')+'</div></td><td>'+ethC(l.startMin)+'<br>'+ethC(l.endMin)+(l.endMin<=l.startMin?' +1':'')+'</td><td class="n">'+hh(l.grossMin)+'</td><td class="n">'+hh(l.idleMin)+'</td><td class="why">'+reasonLines(l)+'</td><td class="n">'+hh(l.netMin)+'</td><td class="n">'+(l.fuelDay?l.fuelDay:'')+'</td></tr>'});
+h+='<tr class="tot"><td colspan="2">'+esc(m.code)+' · '+t('subtotal')+'</td><td class="n">'+hh(g.gross)+'</td><td class="n">'+hh(g.idle)+'</td><td></td><td class="n">'+hh(g.net)+'</td><td class="n">'+(g.fuel||'')+'</td></tr></tbody></table>'+(gi===rep.groups.length-1?'':sigBlock())+'</div>'})}
+if(rep.groups.length)h+='<div class="mut" style="margin-top:6px">'+t('ethNote')+'</div>';
+if(rep.groups.some(g=>g.rows.some(l=>l.sub)))h+='<div class="mut" style="margin-top:6px">'+t('subNote')+'</div>';
+return h+sigBlock()+'</div>'}
+function repButtons(){return '<div class="row noprint" style="margin-top:12px"><button class="p sp" data-act="print">'+t('printB')+'</button><button class="sp" data-act="csv">'+t('csvB')+'</button></div><div class="mut noprint" style="margin-top:6px">'+t('printNote')+'</div>'}
+function vReport(){if(!ui.repShown)return vRepChoose();if(ui.repMode==='day')return vDayReport();const s=T.siteById(S,ui.siteId);const m=ui.repMode||'month';const A=ui.repA,B=ui.repB;
+const allRep=T.rangeReport(S,s.id,A,B);const selIds=eqSel(allRep.groups.map(g=>g.machineId));const rep=selIds?T.rangeReport(S,s.id,A,B,selIds):allRep;
+const per=fmtDate(A)+' – '+fmtDate(B)+' · '+gdate(A)+' – '+gdate(B);
+if(m!=='month'){const title=t(m==='week'?'weekRep':'rangeRep');return topbar(title,s.name,'repback')+'<main>'+repSheet(s,rep,title,per,esc(fmtDate(A)+' – '+fmtDate(B))+' · '+esc(s.name))+repButtons()+(ui.box?'<div class="noprint">'+boxHtml()+'</div>':'')+'</main>'+navbar()}
+const r=ui.rep;const cur=T.isoToEth(T.todayIso());const isCur=r.y===cur.y&&r.m===cur.m;
+let h=topbar(t('report'),s.name,'repback')+'<main><div class="card noprint">'+(!isCur?'<div class="msg o" style="margin-bottom:0">'+t('readonly')+'</div>':'')+
+(T.isMonthClosed(S,s.id,r.from||T.ethToIso(r.y,r.m,1))?'<div class="msg o" style="margin:10px 0 8px">🔒 '+t('monthIsClosed')+'</div><label style="margin-top:0">'+t('reasonWhy')+'</label><input id="rm_reason"><button class="full" style="margin-top:8px" data-act="reopenmonth">'+t('reopenMonth')+'</button>':'<button class="full" data-act="closemonth">'+t('closeMonth')+'</button>')+
+(ui.monthMsg?'<div class="msg w" style="margin-top:8px">'+esc(ui.monthMsg.indexOf('(')>=0?t('closeMonthNeed')+' '+ui.monthMsg:ui.monthMsg)+'</div>':'')+'</div>';
+h+=repSheet(s,rep,t('report'),EM[lang()][r.m-1]+' '+r.y+' (1 → '+T.daysInMonth(r.y,r.m)+') · '+gdate(rep.from)+' – '+gdate(rep.to),EM[lang()][r.m-1]+' '+r.y+' · '+esc(s.name))+repButtons();
+{const yest=T.addDays(T.todayIso(),-1);const mi=T.missingInMonth(S,s.id,r.y,r.m,yest);h+='<div class="noprint"><h2>'+t('missingT')+'</h2>';
+if(!mi.length)h+='<div class="msg o">'+t('noneMissing')+'</div>';else{h+='<div class="mut" style="margin-bottom:6px">'+t('missingNote')+'</div>';mi.forEach(x=>{const mc=T.machineById(S,x.machineId);h+='<div class="card"><b>'+esc(mName(mc))+'</b> · '+x.days.length+'<div class="mut">'+x.days.map(d=>T.isoToEth(d).d).join(', ')+'</div></div>'})}h+='</div>'}
+if(ui.box)h+='<div class="noprint">'+boxHtml()+'</div>';
+return h+'</main>'+navbar()}
+function render(){
+if(S&&S.sites&&T.ensureSiteColors(S))persist();
+let h;
+if(!S.setup)h=vSetup();
+else switch(ui.screen){case 'sites':h=vSites();break;case 'site':h=vSite();break;case 'log':h=vLog();break;case 'addm':h=vAddM();break;case 'movem':h=vMove();break;case 'db':h=vDb();break;case 'settings':h=vSettings();break;case 'report':h=vReport();break;case 'fuel':h=vFuel();break;case 'siteinfo':h=vSiteInfo();break;default:h=vSites()}
+if(ui.toast)h+='<div class="toast">'+esc(ui.toast)+'</div>';
+applyTheme();const sy=window.scrollY;app.innerHTML=h;document.documentElement.lang=lang()==='am'?'am':'en';
+if(ui.screen==='log'&&S.setup){liveUpdate()}
+if(ui.screen==='movem'&&ui.mvSel){const a=document.getElementById('mv_m'),b=document.getElementById('mv_s');if(a)a.value=ui.mvSel.m;if(b)b.value=ui.mvSel.s}
+}
+// ---------------- actions ----------------
+function openLogForm(machineId,existing){const m=T.machineById(S,machineId);
+const asg=T.personFor(S,machineId,existing?existing.date:ui.date);
+ui.form=existing?{id:existing.id,siteId:existing.siteId,machineId,date:existing.date,personId:existing.personId||'',useOther:!!existing.sub,start:clk()==='eth'?(x=>x.h+':'+String(x.m).padStart(2,'0'))(T.toEth(existing.startMin)):T.fmtTime(existing.startMin),end:clk()==='eth'?(x=>x.h+':'+String(x.m).padStart(2,'0'))(T.toEth(existing.endMin)):T.fmtTime(existing.endMin),startP:T.toEth(existing.startMin).half,endP:T.toEth(existing.endMin).half,touched:{s:true,e:true},idle:existing.idleMin?String(existing.idleMin/60):'',mStart:existing.mStart==null?'':existing.mStart,mEnd:existing.mEnd==null?'':existing.mEnd,stop:existing.stop||'',fuels:T.dayFuel(S,existing.siteId,machineId,existing.date).map(String),stops:existing.stops?existing.stops.map(x=>({code:x.code,h:fmtDur(x.min),tx:x.text||''})):(existing.idleMin?[{code:existing.stop||'',h:fmtDur(existing.idleMin),tx:''}]:[]),fuel:existing.fuel||'',notes:existing.notes||''}
+:{id:null,siteId:ui.siteId,machineId,date:ui.date,personId:asg||'',useOther:false,start:'',end:'',startP:'',endP:'',touched:{s:false,e:false},idle:'',mStart:'',mEnd:'',stop:'',stops:[],fuels:T.dayFuel(S,ui.siteId,machineId,ui.date).map(String),fuel:'',notes:''};
+go({screen:'log'})}
+async function saveFile(name,text){
+try{const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:text});toast(t('saved'));return true}}catch(e){if(e&&e.code==='declined')return false}
+ui.box=text;render();return false}
+async function shareBackup(){const name='timesheet-backup-'+T.todayIso()+'.json',json=JSON.stringify(S);
+try{const f=new File([json],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});S.lastBackup=Date.now();persist();toast(t('saved'));return}}catch(e){if(e&&e.name==='AbortError')return}
+if(await saveFile(name,json)){S.lastBackup=Date.now();persist();render()}}
+function exportCsv(){const r=ui.rep;const s=T.siteById(S,ui.siteId);const ids=T.monthReport(S,s.id,r.y,r.m).groups.map(g=>g.machineId);return T.reportCsv(S,s.id,r.y,r.m,null,eqSel(ids))}
+function fmtTimeInput(el){const v0=el.value;if(v0.indexOf(':')>=0){let [h,m]=v0.split(':');h=h.replace(/\D/g,'').slice(0,2);m=(m||'').replace(/\D/g,'').slice(0,2);if(+h>23)h=h.slice(0,1);if(m.length&&+m[0]>5)m=m.slice(1);el.value=h+':'+m;return}
+let d=el.value.replace(/\D/g,'').slice(0,4);
+while(d.length>=2&&+d.slice(0,2)>23)d=d.slice(0,-1);
+while(d.length>=3&&+d[2]>5)d=d.slice(0,2)+d.slice(3);
+el.value=d.length>=3?d.slice(0,2)+':'+d.slice(2):d}
+function normTime(v){v=String(v||'').trim();if(/^\d{1,2}$/.test(v))return v.padStart(2,'0')+':00';let m=/^(\d{1,2}):(\d)$/.exec(v);if(m)return m[1].padStart(2,'0')+':'+m[2]+'0';m=/^(\d):(\d\d)$/.exec(v);if(m)return '0'+v;return v}
+document.addEventListener('input',e=>{if(ui.screen==='log'&&e.target.closest('#app')){if(e.target.id==='f_start'||e.target.id==='f_end'){(ui.form.touched=ui.form.touched||{})[e.target.id==='f_start'?'s':'e']=true}if(e.target.id==='f_start'||e.target.id==='f_end')(clk()==='eth'?fmtEthInput:fmtTimeInput)(e.target);else if(/^f_sh\d+$/.test(e.target.id))fmtTimeInput(e.target);liveUpdate()}});
+document.addEventListener('change',e=>{if(ui.screen==='log'&&e.target.closest('#app')&&e.target.dataset&&e.target.dataset.stopsel){readForm();render();const id2=e.target.id.replace('f_sc','f_st');const el3=document.getElementById(id2);if(el3){el3.focus()}return}
+if(ui.screen==='log'&&e.target.closest('#app')){if(e.target.id==='f_start'||e.target.id==='f_end')e.target.value=(clk()==='eth'?normEth:normTime)(e.target.value);else if(/^f_sh\d+$/.test(e.target.id))e.target.value=normTime(e.target.value);liveUpdate()}});
+async function onAct(ev){
+const el=ev.target.closest('[data-act]');if(!el)return;if(el.tagName==='SELECT'&&ev.type==='click')return;if(ev.type==='change'&&el.tagName!=='SELECT'&&el.type!=='file')return;const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v;const $=i=>document.getElementById(i);
+const sel=()=>({y:+$('d_y').value,m:+$('d_m').value,d:+$('d_d').value});
+switch(a){
+case 'setlang':{const f=ui.setup;f.company=$('su_company').value;f.by=$('su_by').value;f.site=$('su_site').value;f.kind=$('su_kind').value;f.lang=v;render();break}
+case 'finishsetup':{const f=ui.setup;f.company=$('su_company').value.trim();f.by=$('su_by').value.trim();f.site=$('su_site').value.trim();
+if(!f.company||!f.by){$('su_msg').innerHTML='<div class="msg e">'+esc(I[f.lang].company+' / '+I[f.lang].yourName)+'</div>';break}
+S.settings.company=f.company;S.settings.lang=f.lang;S.by=f.by;S.setup=true;if(f.site)S.sites.push({id:T.uid('s'),name:f.site,kind:$('su_kind').value});persist();ui.screen='sites';render();break}
+case 'nav':if(v==='reports'){if(!S.sites.length){go({screen:'sites',box:null});break}const c=T.isoToEth(T.todayIso());const sid=T.siteById(S,ui.siteId)?ui.siteId:S.sites[0].id;go({screen:'report',repShown:false,repMode:ui.repMode||'month',rep:ui.rep||{y:c.y,m:c.m},siteId:sid,date:ui.date||T.todayIso(),box:null,dbEdit:null,showHist:false,repSel:null,eqOpen:false,fromTab:true});break}go({screen:v,box:null,dbEdit:null,showHist:false,fromTab:false});break;
+case 'opensite':go({screen:'site',siteId:id,date:T.todayIso(),box:null});break;
+case 'addsite':{const n=$('ns_name').value.trim();if(!n){toast(t('needName'));const el2=$('ns_name');if(el2)el2.focus();break}S.sites.push({id:T.uid('s'),name:n,kind:$('ns_kind').value});ui.nsKind=null;persist();toast(t('saved'));break}
+case 'mfkind':document.getElementById('mf_truck').value=(v==='truck')?'1':'';
+case 'mftruck':{const g=id=>document.getElementById(id);const it=Object.assign({},ui.screen==='addm'?(ui.addItem||{}):ui.dbEdit.item);[['code','mf_code'],['type','mf_type'],['model','mf_model'],['plate','mf_plate'],['serial','mf_serial'],['chassis','mf_chassis'],['own','mf_own']].forEach(([k,i])=>{if(g(i))it[k]=g(i).value});if(g('mf_meter'))it.meter=g('mf_meter').checked;it.kind=g('mf_truck').value==='1'?'truck':'other';if(ui.screen==='addm')ui.addItem=it;else ui.dbEdit={kind:'machine',item:it};render();break}
+case 'datechg':{if(ui.screen==='movem')ui.mvSel={m:$('mv_m').value,s:$('mv_s').value};const x=sel();const dim=T.daysInMonth(x.y,x.m);const d=Math.min(x.d,dim);ui.date=T.ethToIso(x.y,x.m,d);render();break}
+case 'todaydate':go({date:T.todayIso()});break;
+case 'backsite':go({screen:'site',box:null});break;
+case 'openlog':openLogForm(el.dataset.m);break;
+case 'editlog':{const l=S.logs.find(x=>x.id===id);if(l)openLogForm(l.machineId,l);break}
+case 'cancellog':go({screen:'site'});break;
+case 'savelog':{readForm();const e=entryFromForm();const fu=fuelFromForm();if(S.settings.useFuel&&fu.bad){liveUpdate();break}const r=T.saveLog(S,e,S.by,ui.form.id);if(!r.ok){liveUpdate();break}if(S.settings.useFuel)T.setDayFuel(S,e.siteId,e.machineId,e.date,fu.list,S.by);persist();ui.screen='site';toast(t('saved')+(r.v.warns.length?' ⚠':''));break}
+case 'dellog':{if(ui.confirmDel!==ui.form.id){ui.confirmDel=ui.form.id;el.textContent=t('confirmDel')+' '+t('yes');break}T.deleteLog(S,ui.form.id,S.by);ui.confirmDel=null;persist();ui.screen='site';toast(t('deleted'));break}
+case 'addm':go({screen:'addm',tabAdd:'existing',addItem:null});break;
+case 'tabadd':go({tabAdd:v});break;
+case 'assign':ui.amFrom=rdsel('am_from');{const cf=T.conflictAssign(S,el.dataset.m,ui.siteId,ui.amFrom);if(cf){const cs=T.siteById(S,cf.siteId);toast(t('atOther').replace('{s}',cs?cs.name:'?'));break}}T.addToSite(S,el.dataset.m,ui.siteId,ui.amFrom);persist();ui.screen='site';toast(t('saved'));break;
+case 'savenewmachine':{const m=readMachine();if(!m){$('mf_msg').innerHTML='<div class="msg e">'+t('code')+'</div>';break}
+if(S.machines.some(x=>x.code.toLowerCase()===m.code.toLowerCase())){$('mf_msg').innerHTML='<div class="msg e">'+esc(m.code)+' ✗</div>';break}
+const from0=rdsel('am_from');ui.amFrom=from0;const pid=m.personId;delete m.personId;
+if(pid){const busy=T.personBusy(S,pid,from0,null,null);if(busy.length){const bm=T.machineById(S,busy[0].machineId);$('mf_msg').innerHTML='<div class="msg e">'+esc(fillT('busyP',{p:T.personById(S,pid).name,m:bm?bm.code:'?'}))+'</div>';break}}
+const nm=Object.assign({id:T.uid('m')},m);S.machines.push(nm);T.addToSite(S,nm.id,ui.siteId,from0);if(pid)T.assignPerson(S,nm.id,pid,from0,null);persist();ui.screen=ui.infoFrom==='db'?'db':'site';if(ui.infoFrom==='db')ui.tab='sites';toast(t('saved'));break}
+case 'movem':go({screen:'movem'});break;
+case 'domove':{const x=sel();const mvIso=T.ethToIso(x.y,x.m,Math.min(x.d,T.daysInMonth(x.y,x.m)));const ea=T.entriesAfter(S,$('mv_m').value,ui.siteId,mvIso);if(ea.length){toast(t('entAfter').replace('{n}',ea.length).replace('{d}',fmtDate(ea[0].date)));break}T.moveMachine(S,$('mv_m').value,ui.siteId,$('mv_s').value,mvIso);persist();ui.screen='site';toast(t('saved'));break}
+case 'openrep':{const c=T.isoToEth(T.todayIso());go({screen:'report',repShown:false,repMode:'month',rep:{y:c.y,m:c.m},fromTab:false,box:null,repSel:null,eqOpen:false});break}
+case 'openrepday':{const c=T.isoToEth(T.todayIso());go({screen:'report',repShown:false,repMode:'day',rep:ui.rep||{y:c.y,m:c.m},fromTab:false,box:null,repSel:null,eqOpen:false});break}
+case 'repmode':capRep();ui.repMode=v;if(!ui.rep){const c=T.isoToEth(T.todayIso());ui.rep={y:c.y,m:c.m}}ui.box=null;ui.eqOpen=false;render();break;
+case 'repsite':capRep();ui.siteId=$('r_site').value;ui.repSel=null;ui.eqOpen=false;ui.monthMsg=null;render();break;
+case 'repback':ui.repShown=false;ui.box=null;ui.monthMsg=null;render();break;
+case 'rquick':{const td=T.todayIso();let A,B;if(v==='tw'){A=wkStart(td);B=T.addDays(A,6)}else if(v==='lw'){A=T.addDays(wkStart(td),-7);B=T.addDays(A,6)}else if(v==='7'){A=T.addDays(td,-6);B=td}else if(v==='30'){A=T.addDays(td,-29);B=td}else{const c=T.isoToEth(td);[A,B]=T.monthRange(c.y,c.m)}
+if(ui.repMode==='week')ui.wkDate=A;else{ui.rFrom=A;ui.rTo=B}render();break}
+case 'showrep':{capRep();const [A,B]=repPeriod();if(!A||!B||B<A){toast(t('badRange'));break}if(T.isoToJDN(B)-T.isoToJDN(A)>400){toast(t('tooLong'));break}ui.repA=A;ui.repB=B;ui.repShown=true;ui.box=null;ui.monthMsg=null;render();window.scrollTo(0,0);break}
+case 'eqopen':capRep();ui.eqOpen=!ui.eqOpen;render();break;
+case 'eqall':capRep();ui.repSel=null;render();break;
+case 'eqnone':capRep();ui.repSel=[];render();break;
+case 'eqtog':{capRep();const all=repEqIds();let cur=ui.repSel?ui.repSel.filter(x=>all.includes(x)):all.slice();cur=cur.includes(id)?cur.filter(x=>x!==id):cur.concat(id);ui.repSel=cur.length===all.length?null:cur;render();break}
+case 'repchg':{ui.repSel=null;ui.rep={y:+$('r_y').value,m:+$('r_m').value};const c=T.isoToEth(T.todayIso());if(ui.rep.y===c.y&&ui.rep.m>c.m)ui.rep.m=c.m;ui.box=null;render();break}
+case 'print':try{window.print()}catch(e){}break;
+case 'csv':{const ids=repEqIds();if(ui.repMode==='day')saveFile('daily-'+ui.date+'.csv',T.dayCsv(S,ui.siteId,ui.date,eqSel(ids)));else saveFile('timesheet-'+ui.repA+'_'+ui.repB+'.csv',T.rangeCsv(S,ui.siteId,ui.repA,ui.repB,null,eqSel(ids)));break}
+case 'copybox':try{await navigator.clipboard.writeText(ui.box);toast(t('copied'))}catch(e){const b=$('box_txt');if(b){const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r)}}break;
+case 'tab':go({tab:v,dbEdit:null,asM:null,asAct:null});break;
+case 'asopen':go({asM:id,asAct:null});break;
+case 'asback':go({asM:null,asAct:null});break;
+case 'asact':go({asAct:v});break;
+case 'asapply':{const M=ui.asM,today=T.todayIso();const cur=T.personFor(S,M,today);const from=rdsel('as_from');const msg=x=>{$('as_msg').innerHTML='<div class="msg e">'+esc(x)+'</div>'};
+if(ui.asAct==='assign'){const pid=$('as_p').value;if(!pid)return msg(t('pickPerson'));const busy=T.personBusy(S,pid,from,null,M);
+if(busy.length){const bm=T.machineById(S,busy[0].machineId);return msg(fillT('busyP',{p:T.personById(S,pid).name,m:bm?bm.code:'?'}))}T.assignPerson(S,M,pid,from,null)}
+else if(ui.asAct==='move'){if(!cur)return;const tm=$('as_m').value;const y=T.personFor(S,tm,from);
+if(y&&y!==cur&&ui.confirmMove!==tm+from){ui.confirmMove=tm+from;return msg(fillT('moveWarn',{y:T.personById(S,y).name}))}
+ui.confirmMove=null;T.assignPerson(S,tm,cur,from,null)}
+else if(ui.asAct==='temp'){if(!cur)return;const to=rdsel('as_to');if(to<from)return msg(t('toD'));T.assignPerson(S,$('as_m').value,cur,from,to)}
+else if(ui.asAct==='leave'){if(!cur)return;T.leaveCompany(S,cur,from)}
+persist();ui.asAct=null;toast(t('saved'));break}
+case 'wipelogs':{if(ui.confirmWipe!=='l'){ui.confirmWipe='l';el.textContent=t('pressAgain');break}ui.confirmWipe=null;
+S.logs=[];S.fuel=[];S.history=[];S.lastBackup=0;try{localStorage.removeItem(BAK)}catch(e){}persist();toast(t('deleted'));break}
+case 'wipeall':{if(ui.confirmWipe!=='a'){ui.confirmWipe='a';el.textContent=t('pressAgain');break}ui.confirmWipe=null;
+try{localStorage.removeItem(KEY);localStorage.removeItem(BAK)}catch(e){}S=T.newState();ui.setup=null;ui.screen='sites';ui.siteId=null;ui.form=null;ui.box=null;render();break}
+case 'dismissnotes':S.notes=[];persist();render();break;
+case 'addtype':{const n=$('st_newtype').value.trim();if(!n)break;S.settings.siteTypes=S.settings.siteTypes||[];if(!allTypes().some(x=>x.name.toLowerCase()===n.toLowerCase()))S.settings.siteTypes.push({id:T.uid('t'),name:n});persist();render();break}
+case 'deltype':{if(S.sites.some(x=>x.kind===id)){toast(t('typeUsed'));break}S.settings.siteTypes=(S.settings.siteTypes||[]).filter(x=>x.id!==id);persist();render();break}
+case 'themetoggle':S.settings.theme=isDark()?'light':'dark';persist();render();break;
+case 'sethalf':readForm();ui.form[el.dataset.w==='s'?'startP':'endP']=v;(ui.form.touched=ui.form.touched||{})[el.dataset.w]=true;render();break;
+case 'addfuelline':readForm();(ui.form.fuels=ui.form.fuels||[]).push('');render();break;
+case 'delfuelline':readForm();ui.form.fuels.splice(+v,1);render();break;
+case 'nwopen':ui.nwFor=el.dataset.m;render();break;
+case 'nwcancel':ui.nwFor=null;render();break;
+case 'nwsave':{const r=T.setNoWork(S,ui.siteId,el.dataset.m,ui.date,$('nw_sel').value,S.by,$('nw_tx').value);if(!r.ok){toast(t(r.code==='noReasonPick'?'noReasonPick':'monthClosed'));break}persist();ui.nwFor=null;render();break}
+case 'nwclear':{if(!T.clearNoWork(S,ui.siteId,el.dataset.m,ui.date,S.by)){toast(t('monthClosed'));break}persist();render();break}
+case 'closeday':{const r=T.closeDay(S,ui.siteId,ui.date,S.by);if(!r.ok){ui.closeMsg={date:ui.date,text:r.missing.map(m=>m.code).join(', ')};render();break}ui.closeMsg=null;persist();render();break}
+case 'reopenday':T.reopenDay(S,ui.siteId,ui.date);persist();render();break;
+case 'closemonth':{const r=ui.rep;const x=T.closeMonth(S,ui.siteId,r.y,r.m,S.by,T.todayIso());if(!x.ok){ui.monthMsg=x.missing.map(q=>T.machineById(S,q.machineId).code+' ('+q.days.length+')').join(', ');render();break}ui.monthMsg=null;persist();render();break}
+case 'reopenmonth':{const r=ui.rep;const x=T.reopenMonth(S,ui.siteId,r.y,r.m,S.by,$('rm_reason').value);if(!x.ok){ui.monthMsg=t('reasonWhy');render();break}ui.monthMsg=null;persist();render();break}
+case 'addstop':readForm();(ui.form.stops=ui.form.stops||[]).push({code:'',h:'',tx:''});render();break;
+case 'delstop':readForm();ui.form.stops.splice(+v,1);render();break;
+case 'diffp':readForm();ui.form.useOther=true;render();break;
+case 'newmachine':go({dbEdit:{kind:'machine',item:{}}});break;
+case 'editmachine':go({dbEdit:{kind:'machine',item:T.machineById(S,id)}});break;
+case 'dbcancel':go({dbEdit:null});break;
+case 'savemachine':{const m=readMachine();if(!m){$('mf_msg').innerHTML='<div class="msg e">'+t('code')+'</div>';break}
+if(S.machines.some(x=>x.id!==id&&x.code.toLowerCase()===m.code.toLowerCase())){$('mf_msg').innerHTML='<div class="msg e">'+esc(m.code)+' ✗</div>';break}
+delete m.personId;if(id)Object.assign(T.machineById(S,id),m);else S.machines.push(Object.assign({id:T.uid('m')},m));persist();ui.dbEdit=null;toast(t('saved'));break}
+case 'unassign':{const as=S.assigns.find(x=>x.id===id);if(as){{const pv=T.addDays(T.todayIso(),-1),nt=as.from>pv?as.from:pv;const ea=T.entriesAfter(S,as.machineId,as.siteId,T.addDays(nt,1));if(ea.length){toast(t('entAfter').replace('{n}',ea.length).replace('{d}',fmtDate(ea[0].date)));break}}const prev=T.addDays(T.todayIso(),-1);as.to=as.from>prev?as.from:prev}persist();render();break}
+case 'newperson':go({dbEdit:{kind:'person',item:{}}});break;
+case 'editperson':go({dbEdit:{kind:'person',item:T.personById(S,id)}});break;
+case 'saveperson':{const n=$('pf_name').value.trim();if(!n){$('pf_msg').innerHTML='<div class="msg e">'+t('pName')+'</div>';break}
+if(id){const p=T.personById(S,id);p.name=n;p.role=$('pf_role').value}else S.people.push({id:T.uid('p'),name:n,role:$('pf_role').value});persist();ui.dbEdit=null;toast(t('saved'));break}
+case 'openfuel':go({screen:'fuel'});break;
+case 'opensiteinfo':go({screen:'siteinfo',infoFrom:null});break;
+case 'editsite':go({screen:'siteinfo',siteId:id,infoFrom:'db'});break;
+case 'backdb':go({screen:'db',tab:'sites'});break;
+case 'gotodbsites':go({screen:'db',tab:'sites'});break;
+case 'savesiteinfo':{const n=$('si_name').value.trim();if(!n){$('si_msg').innerHTML='<div class="msg e">'+t('siteName')+'</div>';break}const si=T.siteById(S,ui.siteId);si.name=n;si.kind=$('si_kind').value;si.location=$('si_loc').value.trim();si.ownerName=$('si_on').value.trim();si.ownerPhone=$('si_op').value.trim();si.ownerCompany=$('si_oc').value.trim();persist();ui.screen='site';toast(t('saved'));break}
+case 'addfuel':{const mid=el.dataset.m;const v=T.parseHours($('fu_'+mid).value);const r=T.addFuel(S,{siteId:ui.siteId,machineId:mid,date:ui.date,litres:v||0},S.by);
+if(!r.ok){$('fm_'+mid).innerHTML='<div class="msg e">'+esc(t(r.code))+'</div>';break}persist();render();break}
+case 'delfuel':{if(ui.confirmDelF!==id){ui.confirmDelF=id;el.textContent='?';break}ui.confirmDelF=null;T.deleteFuel(S,id,S.by);persist();render();break}
+case 'savefrom':{const nf=rdsel('sd_'+id);const as0=S.assigns.find(x=>x.id===id);if(as0){const eb=T.entriesBefore(S,as0.machineId,as0.siteId,nf);if(eb.length){toast(t('entBefore').replace('{d}',fmtDate(eb[0].date)));break}}const ok=T.setAssignFrom(S,id,nf);if(ok){persist();toast(t('saved'))}break}
+case 'uilang':S.settings.lang=v;persist();render();break;
+case 'savesettings':{const mx=T.parseHours($('st_max').value),tl=T.parseHours($('st_tol').value);const sc=T.parseHours($('st_sched').value);S.settings.clock=$('st_clock').value;S.settings.weekStart=$('st_week').value;S.settings.theme=$('st_theme').value;if(sc&&sc>0&&sc<=24)S.settings.schedH=sc;const c=$('st_company').value.trim();if(!c||mx==null||tl==null||mx<=0)break;
+S.settings.company=c;S.by=$('st_by').value.trim()||S.by;S.settings.maxGross=mx;S.settings.meterTol=tl;S.settings.useMeter=$('st_meter').checked;S.settings.useStop=$('st_stop').checked;S.settings.useFuel=$('st_fuel').checked;persist();toast(t('saved'));break}
+case 'exportjson':{if(await saveFile('timesheet-backup-'+T.todayIso()+'.json',JSON.stringify(S,null,1))){S.lastBackup=Date.now();persist();render()}break}
+case 'sharejson':shareBackup();break;
+case 'restorecopy':{if(ui.confirmRestore!=='c'+id){ui.confirmRestore='c'+id;el.textContent=t('confirmRestore');break}const c=copies()[+id];if(c){S=migrate(JSON.parse(c.s));fixConflicts(S);persist();ui.confirmRestore=0;ui.screen='sites';toast(t('saved'))}break}
+case 'pickbackup':{const f=el.files&&el.files[0];if(!f)break;let o=null;try{o=JSON.parse(await f.text())}catch(e){}
+if(!o||o.v!==1||!Array.isArray(o.logs)||!Array.isArray(o.machines)||!o.settings){ui.pendingBackup=null;$('st_msg').innerHTML='<div class="msg e">'+t('bad')+'</div>';el.value='';break}
+ui.pendingBackup=o;const sm=t('bkSum').replace('{c}',esc(o.settings.company||'—')).replace('{s}',(o.sites||[]).length).replace('{m}',o.machines.length).replace('{l}',o.logs.length);
+$('st_msg').innerHTML='<div class="msg w"><b>'+esc(f.name)+'</b><br>'+sm+'<br>'+t('replaceWarn')+'</div><button class="p full" data-act="installbackup">'+t('installB')+'</button><button class="full" style="margin-top:8px" data-act="cancelbackup">'+t('cancel')+'</button>';el.value='';break}
+case 'installbackup':{const o=ui.pendingBackup;if(!o)break;ui.pendingBackup=null;S=migrate(o);fixConflicts(S);persist();ui.screen='sites';toast(t('saved'));break}
+case 'cancelbackup':ui.pendingBackup=null;$('st_msg').innerHTML='';break;
+case 'importjson':{let o;try{o=JSON.parse($('st_import').value)}catch(e){o=null}
+if(!o||o.v!==1||!Array.isArray(o.logs)||!Array.isArray(o.machines)||!o.settings){$('st_msg').innerHTML='<div class="msg e">'+t('bad')+'</div>';break}
+if(ui.confirmRestore!==1){ui.confirmRestore=1;$('st_msg').innerHTML='<div class="msg w">'+t('confirmRestore')+'</div>';break}
+ui.confirmRestore=0;S=migrate(o);fixConflicts(S);persist();ui.screen='sites';toast(t('saved'));break}
+case 'togglehist':go({showHist:!ui.showHist});break;
+}}
+document.addEventListener('click',onAct);document.addEventListener('change',onAct);
+window.__TS_DEBUG={get S(){return S},set S(v){S=v},render,persist};
+render();
+})();
+</script></body></html>
