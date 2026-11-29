@@ -1,0 +1,16 @@
+{
+  "name": "Equipment Timesheet · የመሳሪያ ሰዓት መዝጋቢ",
+  "short_name": "Timesheet",
+  "description": "Equipment hours per site, Ethiopian calendar, Amharic and English",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F3EE",
+  "theme_color": "#0E5A4F",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
